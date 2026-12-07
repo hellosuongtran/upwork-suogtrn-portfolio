@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1200" height="900" fill="#0a2540"/>
+  <text x="64" y="104" fill="#8fd3ff" font-size="28" font-weight="600">End-to-end solution design</text>
+  <text x="64" y="172" fill="#ffffff" font-size="54" font-weight="300">From six manual tools</text>
+  <text x="64" y="236" fill="#ffffff" font-size="54" font-weight="300">to one automated ops system</text>
+
+  <text x="64" y="330" fill="#b9cde0" font-size="24">Before</text>
+  <g font-size="22" fill="#ffffff">
+    <g transform="translate(64,360) rotate(-4)"><rect width="200" height="64" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="6 6"/><text x="22" y="40">Spreadsheets</text></g>
+    <g transform="translate(290,372) rotate(3)"><rect width="200" height="64" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="6 6"/><text x="22" y="40">Chat groups</text></g>
+    <g transform="translate(80,470) rotate(2)"><rect width="200" height="64" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="6 6"/><text x="22" y="40">Manual exports</text></g>
+    <g transform="translate(300,480) rotate(-3)"><rect width="200" height="64" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="6 6"/><text x="22" y="40">Eyeball checks</text></g>
+    <g transform="translate(70,580) rotate(-2)"><rect width="200" height="64" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="6 6"/><text x="22" y="40">Claim files</text></g>
+    <g transform="translate(296,592) rotate(4)"><rect width="200" height="64" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="6 6"/><text x="22" y="40">Screenshots</text></g>
+  </g>
+
+  <path d="M545 520 L635 520" stroke="#ff5c8a" stroke-width="6"/>
+  <path d="M625 504 L655 520 L625 536 Z" fill="#ff5c8a"/>
+
+  <text x="690" y="330" fill="#b9cde0" font-size="24">After</text>
+  <g font-size="22" font-weight="600">
+    <rect x="690" y="356" width="446" height="64" rx="8" fill="#8fd3ff"/><text x="716" y="396" fill="#0a2540">Scheduled ingestion</text>
+    <rect x="690" y="436" width="446" height="64" rx="8" fill="#8fd3ff"/><text x="716" y="476" fill="#0a2540">Warehouse</text>
+    <rect x="690" y="516" width="446" height="64" rx="8" fill="#ff5c8a"/><text x="716" y="556" fill="#0a2540">Quality gate + AI review</text>
+    <rect x="690" y="596" width="140" height="64" rx="8" fill="#ffffff"/><text x="706" y="636" fill="#0a2540" font-size="19">Claims</text>
+    <rect x="843" y="596" width="140" height="64" rx="8" fill="#ffffff"/><text x="859" y="636" fill="#0a2540" font-size="19">Report bot</text>
+    <rect x="996" y="596" width="140" height="64" rx="8" fill="#ffffff"/><text x="1012" y="636" fill="#0a2540" font-size="19">AI agent</text>
+  </g>
+
+  <line x1="64" y1="760" x2="1136" y2="760" stroke="#8fd3ff" stroke-opacity="0.3"/>
+  <text x="64" y="812" fill="#b9cde0" font-size="22">Discovery · Architecture · Roadmap · Cost</text>
+  <text x="1136" y="812" fill="#b9cde0" font-size="22" text-anchor="end">Airflow · n8n · BigQuery · Claude API</text>
+</svg>
