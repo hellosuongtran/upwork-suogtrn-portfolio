@@ -1,4 +1,4 @@
-"""Reconcile a partner claim file against Swiftdrop's own records."""
+"""Reconcile a partner claim file against the company's own records."""
 import argparse
 import csv
 from collections import Counter, defaultdict

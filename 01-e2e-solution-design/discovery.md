@@ -1,8 +1,7 @@
-# Discovery report · Swiftdrop (fictional)
+# Discovery report · delivery operations scenario
 
 Two weeks of interviews with the ops lead, two dispatchers, one support agent and finance,
-plus a review of their sheets and chat groups. All figures below are illustrative for this
-fictional client.
+plus a review of their sheets and chat groups. All figures below are illustrative.
 
 ## Current process
 

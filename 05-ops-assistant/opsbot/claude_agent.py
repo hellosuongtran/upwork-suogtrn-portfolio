@@ -11,7 +11,7 @@ from .catalog import DISTRICTS, METRICS, QueryError, TOOL_SCHEMAS, data_range, r
 MODEL = "claude-opus-5-5"
 MAX_STEPS = 6
 
-SYSTEM = """You answer operations questions for Swiftdrop, a last-mile delivery company in Ho Chi Minh City,
+SYSTEM = """You answer operations questions for a last-mile delivery company in Ho Chi Minh City,
 for its internal staff. Today is {today}. Data is loaded from {lo} through {hi}; today's data is not loaded.
 Districts: {districts}. Metrics: {metrics}.
 

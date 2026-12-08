@@ -12,14 +12,15 @@ and copy-paste, and who knows "we should automate this" but not where to start.
 an architecture that fits together, and a week-by-week plan with costs.
 **What you get:** a discovery report, an architecture, and a roadmap you can build with me or
 with anyone else.
+**Typical timeline:** about 1 week, fixed price.
 
-**Client (fictional):** Swiftdrop, a last-mile delivery operator.
+**Scenario:** a last-mile delivery operator.
 **My role:** discovery, solution design, architecture, roadmap and cost estimate.
 **Deliverables:** [discovery report](discovery.md) · [architecture](architecture.md) · roadmap and cost (below).
 
 ## The problem
 
-Swiftdrop's operations team runs the business from spreadsheets, chat groups and exports. Every
+The operations team runs the business from spreadsheets, chat groups and exports. Every
 morning someone pulls yesterday's numbers by hand. Bad addresses and wrong pins reach drivers
 because nobody checks incoming orders. Partner claims arrive as monthly files and are settled
 line by line. Drivers and support staff ask the same data questions in chat all day.
@@ -65,7 +66,7 @@ Each service is its own case study: the [quality gate](../02-data-quality-gate/)
 [claim reconciliation](../03-claim-reconciliation/) (03), the [report bot](../04-report-bot/)
 (04) and the [AI agent](../05-ops-assistant/) (05).
 
-## Key design decisions
+## Key design decisions (technical)
 
 - **Data first, bot last.** The quality gate and the warehouse are built before any user-facing
   piece, so every later service reads the same checked data.
@@ -93,7 +94,7 @@ right after the foundation so the team sees value within a month.
 
 ## Expected outcome
 
-For this fictional scenario the design targets the manual hours listed in the
+For this scenario the design targets the manual hours listed in the
 [discovery report](discovery.md#current-process): the morning report, order checks and claim
 settlement move from people to scheduled jobs, and staff questions move from chat to the agent.
 Each component is built and tested in cases 02 to 05.

@@ -1,4 +1,4 @@
-"""Ninety days of synthetic Swiftdrop delivery numbers per district, with a few
+"""Ninety days of synthetic delivery numbers per district, with a few
 known incidents injected. incidents.csv lists them so the alerting can be scored."""
 import argparse
 import csv

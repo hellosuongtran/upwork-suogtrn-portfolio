@@ -13,10 +13,11 @@ partial or reject, the amount, and the reason, in the sheet the team already use
 system cannot read for certain are left for a person, never guessed.
 **What you get:** the policy written as clear rules, the matching engine, the write-back to
 Google Sheets, and tests for every rule.
+**Typical timeline:** a first version on your files in about 1 week.
 
-**Client (fictional):** Swiftdrop, a last-mile delivery operator.
+**Scenario:** a last-mile delivery operator.
 **My role:** policy design, parser for messy partner files, reconciliation engine, Google Sheets write-back, tests.
-**Stack:** Python (standard library), Google Sheets API, GitHub Actions. Runs on synthetic data.
+**Stack:** Python (standard library), Google Sheets API, GitHub Actions.
 
 ## The problem
 
@@ -57,7 +58,7 @@ claim type is rejected as a duplicate of the first one filed; a corrected amount
 by amending the first claim. Owed equal to claimed is
 **approve**, less is **partial**, nothing is **reject**.
 
-## Design decisions
+## Design decisions (technical)
 
 1. **Policy as code, one function per type.** Ops can read each rule, and a policy change is
    one reviewed edit with a test, not a memo.

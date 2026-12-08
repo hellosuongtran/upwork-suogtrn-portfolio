@@ -1,4 +1,4 @@
-"""Generate synthetic Swiftdrop orders with known, injected defects.
+"""Generate synthetic delivery orders with known, injected defects.
 
 orders.csv is what the gate sees. labels.csv holds the injected defect and the
 verdict a careful reviewer should reach, so the gate can be scored.

@@ -13,10 +13,11 @@ cannot place a word, a district or a period, it asks back. It will not give out 
 addresses, and it does not guess causes or forecast.
 **What you get:** the assistant on your data, a short list of approved queries your team signs
 off on, and a question set to test it before anyone relies on it.
+**Typical timeline:** a first version on your data in about 2 weeks.
 
 ## How it works
 
-**Client (fictional):** Swiftdrop, a last-mile delivery operator.
+**Scenario:** a last-mile delivery operator.
 **My role:** metric definitions, approved queries, question router, safety rules, evaluation, tests.
 **Stack:** Python, SQLite (stands in for the warehouse), Claude tool use as an optional brain.
 
@@ -37,7 +38,7 @@ comparison of two periods, and the status of one order. It works with eleven met
 delivered, failed, cancelled, late, failed rate, on-time rate, late rate, average delivery time,
 COD collected and active drivers. "On time" means delivered within the promised time.
 
-## Design decisions
+## Design decisions (technical)
 
 1. **No free SQL, from people or from a model.** The brain only picks a query from the catalog
    and fills in its arguments. Each argument is checked against a fixed list (metric, district,

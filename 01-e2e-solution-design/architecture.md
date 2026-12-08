@@ -1,4 +1,4 @@
-# Architecture · Swiftdrop (fictional)
+# Architecture · delivery operations scenario
 
 ## Components
 

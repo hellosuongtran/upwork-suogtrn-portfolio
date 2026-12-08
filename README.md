@@ -1,7 +1,7 @@
 # Suong Tran: AI Automation & Analytics Solutions
 
 I design and build automation systems end to end: from a messy manual process to a pipeline,
-bot or app that runs every day on its own, with the data to prove it works.
+bot or app that runs every day on its own, tested before anyone relies on it.
 
 ## Experience, in short
 
@@ -12,7 +12,9 @@ the same loop each time:
 - **Task:** turn a recurring manual job into something that runs by itself and can be trusted.
 - **Action:** map the process with the people who do it, write the rules down as code, let AI
   handle only the unclear cases, test against known answers, then schedule it with alerts.
-- **Result:** the routine work moves to a scheduled job; people only handle the exceptions.
+- **Result:** reports ready before the morning meeting instead of after it, problems caught the
+  same day instead of days later, and decisions backed by tests rather than opinions. The
+  routine work runs on a schedule; people only handle the exceptions.
 
 ## What I can build for you, in plain words
 
@@ -30,8 +32,10 @@ the same loop each time:
 
 ## Case studies
 
-All five case studies describe one fictional company, **Swiftdrop**, a last-mile delivery
-operator. Case 01 is the solution design; cases 02 to 05 are the components it calls for.
+All five case studies follow one scenario: a last-mile delivery company. Case 01 is the
+solution design; cases 02 to 05 are the components it calls for. The same patterns fit any team
+that runs on orders, forms, partner files or daily numbers: e-commerce, logistics, finance
+operations, marketplaces.
 
 | # | Case study | What it shows |
 |---|---|---|
@@ -49,6 +53,8 @@ operator. Case 01 is the solution design; cases 02 to 05 are the components it c
 3. **Full build**: milestone by milestone, each one tested and documented.
 4. **Run and improve**: monitoring, fixes and new flows on a monthly plan.
 
+A first useful version usually runs on your data within one to two weeks.
+
 I work asynchronously: written updates, recorded demos and a shared task board.
 
 ## Tools
@@ -56,6 +62,3 @@ I work asynchronously: written updates, recorded demos and a shared task board.
 n8n · Make · Zapier · Python · Airflow · Google Apps Script · GitHub Actions ·
 BigQuery · SQL · Claude / OpenAI API · Telegram bots · dashboards
 
----
-
-Every demo here runs on synthetic data. No employer data, code or internal figures are used.
