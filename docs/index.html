@@ -89,9 +89,6 @@
   .facts dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 14px 20px; }
   .facts dt { color: var(--bark); font-size: 15px; }
   .facts dd { margin: 0; font-weight: 600; }
-  .facts .jobs { margin: 24px 0 0; padding: 24px 0 0; border-top: 1px solid var(--dune); list-style: none; }
-  .facts .jobs li { display: grid; grid-template-columns: 1fr auto; padding: 6px 0; }
-  .facts .jobs li span { color: var(--bark); font-size: 15px; }
 
   /* tech stack */
   #stack { background: var(--paper); }
@@ -172,12 +169,12 @@
       <p class="hello">Hi, I'm</p>
       <h1>Suong<br>Tran</h1>
       <p class="role">Data analyst who builds maps, pipelines and AI automation.</p>
-      <p class="intro">5+ years turning large-scale data into products and operations that run better, from routing and dispatching to bank dashboards. Now I build the same things for clients: pipelines, AI workflows, chatbots and small web apps.</p>
+      <p class="intro">5+ years turning large-scale data into products and operations that run better, from routing and dispatching to product dashboards. Now I build the same things for clients: pipelines, AI workflows, chatbots and small web apps.</p>
       <a class="btn btn-solid" href="https://www.upwork.com/freelancers/~0148bb6d74e4873c44">Work with me on Upwork</a>
       <a class="btn btn-line" href="#projects">See my projects</a>
     </div>
 
-    <svg class="map" viewBox="0 0 560 520" role="img" aria-label="A city map with a route through four pins: Innity 2022, Timo 2023, Be Group 2025, Ahamove 2026">
+    <svg class="map" viewBox="0 0 560 520" role="img" aria-label="A city map with a route through four stops: insights, fintech, mobility and logistics">
       <rect class="park" x="330" y="40" width="150" height="110" rx="26"/>
       <rect class="park" x="40" y="360" width="120" height="96" rx="22"/>
       <path class="river" d="M-20 250 C 110 210, 170 300, 290 270 S 470 190, 600 230"/>
@@ -186,19 +183,19 @@
       <path class="route" d="M95 450 H200 V340 H330 V250 Q330 180 400 180 H470 V90"/>
       <g class="pin" style="animation-delay:.4s" transform="translate(95 450)">
         <circle class="outer" r="16"/><circle class="inner" r="6"/>
-        <text x="-30" y="-28">Innity</text><text class="yr" x="-30" y="-46">2022</text>
+        <text x="-30" y="-28">Insights</text><text class="yr" x="-30" y="-46">market data</text>
       </g>
       <g class="pin" style="animation-delay:1s" transform="translate(200 340)">
         <circle class="outer" r="16"/><circle class="inner" r="6"/>
-        <text x="-44" y="-28">Timo</text><text class="yr" x="-44" y="-46">2023</text>
+        <text x="-62" y="-28">Fintech</text><text class="yr" x="-62" y="-46">product data</text>
       </g>
       <g class="pin" style="animation-delay:1.7s" transform="translate(330 250)">
         <circle class="outer" r="16"/><circle class="inner" r="6"/>
-        <text x="24" y="38">Be Group</text><text class="yr" x="24" y="56">2025</text>
+        <text x="24" y="38">Mobility</text><text class="yr" x="24" y="56">maps &amp; routing</text>
       </g>
       <g class="pin now" style="animation-delay:2.5s" transform="translate(470 90)">
         <circle class="outer" r="20"/><circle class="inner" r="7"/>
-        <text x="-112" y="-30">Ahamove</text><text class="yr" x="-112" y="-50">2026, now</text>
+        <text x="-118" y="-30">Logistics</text><text class="yr" x="-118" y="-50">dispatching, now</text>
       </g>
     </svg>
   </div>
@@ -206,9 +203,9 @@
   <div class="ticker">
     <div class="wrap">
       <div class="cell"><b>5+ years</b><span>in data, fintech and mobility</span></div>
-      <div class="cell"><b>&gt;20%</b><span>cut in 3rd-party Map API cost</span></div>
-      <div class="cell"><b>38% to 25%</b><span>pickup override rate at Be Group</span></div>
-      <div class="cell"><b>50+</b><span>automated dashboards at Timo</span></div>
+      <div class="cell"><b>Maps</b><span>POI, geocoding, routing, dispatching</span></div>
+      <div class="cell"><b>AI-first</b><span>building with Claude and Cursor</span></div>
+      <div class="cell"><b>1 to 2 weeks</b><span>to a first version on your data</span></div>
     </div>
   </div>
 </header>
@@ -217,22 +214,16 @@
   <div class="wrap about-grid">
     <div class="about-text">
       <p>I have spent more than five years working with data, most of it large-scale, and my strongest ground is maps.</p>
-      <p>At Ahamove (last-mile delivery) I own analytics for the platform team: the map stack (POI, geocoding, routing) and dispatching. Before that, at Be Group, I worked with PMs, engineers and data scientists on search and routing: cutting Map API cost by more than 20%, bringing the pickup override rate from 38% to 25%, and building models that catch mislocated deliveries before dispatch.</p>
-      <p>At Timo Digital Bank I built 50+ automated dashboards and the pipelines behind them. I work AI-first, with Claude and Cursor, to automate the repetitive parts and ship faster.</p>
+      <p>Today I work on the map stack and dispatching of a last-mile delivery platform: POI, geocoding, routing, and the metrics that tell whether orders reach the right driver at the right place. Before that I worked on search and routing in ride-hailing, side by side with PMs, engineers and data scientists.</p>
+      <p>In fintech I built automated dashboards and the data models and pipelines behind them, and earlier I worked in market research. I work AI-first, with Claude and Cursor, to automate the repetitive parts and ship faster.</p>
     </div>
     <aside class="facts" aria-label="Quick facts">
       <dl>
         <dt>Based in</dt><dd>Ho Chi Minh City, works remotely</dd>
         <dt>Focus</dt><dd>Maps, geo data and dispatching</dd>
-        <dt>Industries</dt><dd>Logistics, ride-hailing, fintech</dd>
+        <dt>Industries</dt><dd>Logistics, ride-hailing, fintech, market research</dd>
         <dt>Education</dt><dd>BBA, University of Economics HCMC</dd>
       </dl>
-      <ul class="jobs">
-        <li>Data Analyst, Ahamove <span>2026 to now</span></li>
-        <li>Product Data Analyst, Be Group <span>2025 to 2026</span></li>
-        <li>Product Data Analyst, Timo <span>2023 to 2025</span></li>
-        <li>Strategy &amp; Planning, Innity <span>2022 to 2023</span></li>
-      </ul>
     </aside>
   </div>
 </section>
