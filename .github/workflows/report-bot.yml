@@ -1,0 +1,24 @@
+name: report-bot
+
+on:
+  push:
+    paths: ["04-report-bot/**", ".github/workflows/report-bot.yml"]
+  pull_request:
+    paths: ["04-report-bot/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 04-report-bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m reportbot.generate
+      - run: python -m reportbot.run
+      - run: python -m reportbot.backtest

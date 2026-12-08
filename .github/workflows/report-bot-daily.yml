@@ -1,0 +1,25 @@
+name: report-bot-daily
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 0 * * *"   # 07:00 Vietnam time
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 04-report-bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # the demo builds its own synthetic data; a real deployment reads the warehouse here
+      - run: python -m reportbot.generate
+      - run: python -m reportbot.run --send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
