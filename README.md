@@ -15,8 +15,9 @@ and internal AI agents for operations teams.
   back with a verdict, an amount and a reason, in your Google Sheet. ([case 03](03-claim-reconciliation/))
 - **Get yesterday's numbers before the first coffee.** A Telegram message at 07:00 with a
   chart, and a red line only when something is off. ([case 04](04-report-bot/))
-- **Ask your data a question in chat.** An assistant that answers from live data, not from a
-  FAQ. (case 05, in progress)
+- **Ask your data a question in chat.** Staff ask in plain words and get the number, with the
+  query behind it; it asks back when it cannot place a word, and no query can read private data.
+  ([case 05](05-ops-assistant/))
 - **Not sure where to start?** A discovery and design that ranks what to automate first, with
   costs. ([case 01](01-e2e-solution-design/))
 
@@ -36,7 +37,7 @@ operator. Case 01 is the solution design; cases 02 to 05 are the components it c
 | 02 | [Data quality gate with AI review](02-data-quality-gate/) | Daily checks on incoming data, an LLM reviews the uncertain cases, clean output for other systems |
 | 03 | [Automated claim reconciliation](03-claim-reconciliation/) | Partner claim file in, verdict and amount per claim out, written back to the team's sheet |
 | 04 | [Daily report bot on Telegram](04-report-bot/) | Scheduled job builds charts and alerts only when a number moves |
-| 05 | Internal AI agent *(in progress)* | A chatbot that answers ops questions from live data, not from a FAQ |
+| 05 | [Internal ops assistant](05-ops-assistant/) | Questions in chat answered from the data through approved, read-only queries |
 
 ## How I work
 

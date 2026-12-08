@@ -63,7 +63,7 @@ flowchart LR
 
 Each service is its own case study: the [quality gate](../02-data-quality-gate/) (02),
 [claim reconciliation](../03-claim-reconciliation/) (03), the [report bot](../04-report-bot/)
-(04) and the [AI agent](../README.md#case-studies) (05).
+(04) and the [AI agent](../05-ops-assistant/) (05).
 
 ## Key design decisions
 
