@@ -7,11 +7,11 @@
   <g font-size="20" fill="#ffffff">
     <text x="64" y="330" fill="#b9cde0" font-size="24">Partner file, as it arrives</text>
     <rect x="64" y="350" width="470" height="300" rx="10" fill="none" stroke="#8fd3ff" stroke-dasharray="6 6"/>
-    <text x="88" y="396">Đơn SD202635 · Hư hỏng · 4,891,000 VND</text>
-    <text x="88" y="446"> sd201939  · Tính sai cước · 17000</text>
-    <text x="88" y="496">SD-201262 · cod missing · 1.992.000</text>
-    <text x="88" y="546">SD200557 · Mất hàng · 3851000</text>
-    <text x="88" y="596">… · Khác - xem file đính kèm · …</text>
+    <text x="88" y="396">order id, in any format</text>
+    <text x="88" y="446">claim type, Vietnamese or English</text>
+    <text x="88" y="496">amount, with dots, commas or none</text>
+    <text x="88" y="546">date, in any common format</text>
+    <text x="88" y="596">notes, free text</text>
   </g>
 
   <path d="M556 500 L630 500" stroke="#ff5c8a" stroke-width="6"/>
@@ -19,9 +19,9 @@
 
   <g font-size="21" font-weight="600">
     <text x="672" y="330" fill="#b9cde0" font-size="24" font-weight="400">One verdict, amount and reason each</text>
-    <rect x="672" y="350" width="464" height="64" rx="8" fill="#8fd3ff"/><text x="696" y="390" fill="#0a2540">partial · 1,500,000 · no driver report</text>
-    <rect x="672" y="428" width="464" height="64" rx="8" fill="#ffffff"/><text x="696" y="468" fill="#0a2540">reject · 0 · billed = tariff</text>
-    <rect x="672" y="506" width="464" height="64" rx="8" fill="#8fd3ff"/><text x="696" y="546" fill="#0a2540">approve · 1,992,000 · COD not remitted</text>
+    <rect x="672" y="350" width="464" height="64" rx="8" fill="#8fd3ff"/><text x="696" y="390" fill="#0a2540">approve · amount · reason</text>
+    <rect x="672" y="428" width="464" height="64" rx="8" fill="#ffffff"/><text x="696" y="468" fill="#0a2540">partial · amount · reason</text>
+    <rect x="672" y="506" width="464" height="64" rx="8" fill="#8fd3ff"/><text x="696" y="546" fill="#0a2540">reject · reason</text>
     <rect x="672" y="584" width="464" height="64" rx="8" fill="#ff5c8a"/><text x="696" y="624" fill="#0a2540">needs review · held for a person</text>
   </g>
 

@@ -14,8 +14,6 @@ each order leaves with one verdict and a reason anyone can understand.
 **What you get:** the checks, the AI review step, a daily summary, an alert when too much is
 blocked, and a test set that measures the gate on every change.
 
-![Orders the gate flagged this morning](results/gate_preview.png)
-
 **Client (fictional):** Swiftdrop, a last-mile delivery operator in Ho Chi Minh City.
 **My role:** rule design, AI reviewer, evaluation harness, CI.
 **Stack:** Python, Claude API (structured output), GitHub Actions. Runs on synthetic data.
@@ -50,8 +48,8 @@ flowchart LR
 
 ## Design decisions
 
-1. **Rules first, AI second.** In the demo run the rules settle 1,794 of 2,000 orders (89.7%).
-   Only 206 go to the AI reviewer, so cost and latency scale with the hard cases, not with volume.
+1. **Rules first, AI second.** Rules settle most orders; only the ones they cannot settle go to
+   the AI reviewer, so cost and latency scale with the hard cases, not with volume.
 2. **Three verdicts, not a score.** Operations acts on "dispatch, send back, reject". A
    probability would need a person to turn it into one of those anyway.
 3. **Structured output.** The reviewer must answer in a fixed JSON schema (order id, verdict,
@@ -59,36 +57,17 @@ flowchart LR
 4. **Fail closed.** If the API is down, refuses, or returns a reply that does not parse, the
    orders in that batch are marked `pending` and held for a person. Nothing passes because
    the reviewer was unavailable.
-5. **Measured, not claimed.** The data generator injects 13 kinds of known defects and writes
+5. **Measured, not claimed.** The data generator injects known kinds of defects and writes
    the verdict a careful dispatcher would reach. The evaluator scores every run against it.
 6. **Runs without the API.** An offline reviewer with fixed heuristics lets anyone run the
    whole pipeline, and CI runs it on every push that touches this case.
 
-## Results (synthetic data, 2,000 orders, 251 with a defect that should be stopped)
+## How it is tested
 
-Baseline: rules plus the offline heuristic reviewer. Full tables in
-[results/offline/score.md](results/offline/score.md). The generator and the rules were written
-together, so these scores show the gate agrees with the injected labels. They are not accuracy
-on real orders.
-
-| Measure | Rules + offline heuristics |
-|---|---:|
-| Defective orders stopped | 210 of 251 (83.7%) |
-| Good orders wrongly stopped | 22 of 1,749 (1.26%) |
-| Exact verdict, all orders | 1,937 of 2,000 (96.9%) |
-| Exact verdict, orders sent to review | 143 of 206 (69.4%) |
-
-The rules alone catch every missing pin, out-of-area pin, far pin, duplicate, negative COD
-and impossible weight. The heuristics get **0% right** on three kinds of order that need
-reading, not pattern matching:
-
-| Hard case | Example | Right verdict |
-|---|---|---|
-| Landmark in another district | "Tan Son Nhat airport, domestic terminal", stated as District 7 | fix |
-| Vague address with a landmark word | "near the market, ask for Mrs Lan" | fix |
-| Pin at a district edge, explained | "…, building on the District 3 boundary, confirmed by phone" | pass |
-
-These 63 orders are what the AI reviewer is for. The Claude reviewer is built and wired into the gate (`--reviewer claude`), but this demo does not report a score for it.
+A generator creates synthetic orders with known, labelled defects and the verdict a careful
+dispatcher would reach. An evaluator scores every run against those labels, per defect type,
+so a change that lets more bad orders through shows up before it ships. CI runs the tests and
+the evaluation on every change to this case.
 
 ## Run it
 

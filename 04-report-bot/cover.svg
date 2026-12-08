@@ -20,9 +20,9 @@
 
   <g font-size="22">
     <rect x="64" y="510" width="1072" height="150" rx="12" fill="none" stroke="#8fd3ff" stroke-width="2"/>
-    <text x="96" y="560" fill="#ffffff" font-weight="600">Swiftdrop daily · Mon 30 Nov 2026</text>
-    <text x="96" y="600" fill="#b9cde0">Orders 1,826 (+4% vs last Mon) · On time 93.3% · Failed 4.3%</text>
-    <text x="96" y="640" fill="#ff5c8a" font-weight="600">⚠ District 7: failed deliveries 10.7%, usually 3.2%</text>
+    <text x="96" y="560" fill="#ffffff" font-weight="600">Swiftdrop daily · every morning</text>
+    <text x="96" y="600" fill="#b9cde0">Orders · On time · Failed · Delivery time, each against its usual level</text>
+    <text x="96" y="640" fill="#ff5c8a" font-weight="600">⚠ A flag only when a number leaves its usual range</text>
   </g>
 
   <line x1="64" y1="760" x2="1136" y2="760" stroke="#8fd3ff" stroke-opacity="0.3"/>

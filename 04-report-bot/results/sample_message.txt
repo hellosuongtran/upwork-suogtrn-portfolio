@@ -1,9 +1,0 @@
-<b>Swiftdrop daily · Mon 30 Nov 2026</b>
-
-Orders: 1,826 (+4% vs last Mon)
-On time: 93.3% (+0.6 pts vs last Mon)
-Failed deliveries: 4.3% (+1.2 pts vs last Mon)
-Avg delivery time: 47 min (-1 min vs last Mon)
-
-⚠️ <b>1 number out of the usual range</b>
-• District 7: failed deliveries 10.7%, usually 3.2%

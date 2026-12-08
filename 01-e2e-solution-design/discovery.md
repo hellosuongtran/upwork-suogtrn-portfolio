@@ -8,10 +8,10 @@ fictional client.
 
 | Task | Who | How it is done today | Time spent |
 |---|---|---|---|
-| Morning performance report | Ops analyst | Export from order system, pivot in Sheets, screenshot to chat | 1.5 h / day |
+| Morning performance report | Ops analyst | Export from order system, pivot in Sheets, screenshot to chat | every day |
 | Check new orders for bad addresses | Dispatchers | Spot-check by eye when a driver complains | ad hoc, after the failure |
-| Partner claim settlement | Finance | Open monthly file, look up each order, decide, type the amount | 3 days / month |
-| "Where is order X / how many late today?" | Support, dispatchers | Ask the analyst in chat, wait | ~40 questions / day |
+| Partner claim settlement | Finance | Open monthly file, look up each order, decide, type the amount | several days a month |
+| "Where is order X / how many late today?" | Support, dispatchers | Ask the analyst in chat, wait | many times a day |
 | Notice that something broke | Everyone | Someone sees a strange number, eventually | hours to days |
 
 ## Pain points, in the team's words
