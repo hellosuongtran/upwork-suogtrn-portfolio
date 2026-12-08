@@ -2,6 +2,20 @@
 
 ![A month of partner claims, settled line by line in seconds](cover.svg)
 
+## In plain words
+
+**Who it is for:** finance and ops teams that settle claims, refunds or invoices against their
+own records every month.
+**Before:** someone opens each line of the partner's file, looks the order up in three places,
+applies the policy from memory and types an amount. It takes days and two people disagree.
+**After:** the file goes in as the partner sent it; every line comes back with approve,
+partial or reject, the amount, and the reason, in the sheet the team already uses. Lines the
+system cannot read for certain are left for a person, never guessed.
+**What you get:** the policy written as clear rules, the matching engine, the write-back to
+Google Sheets, and tests for every rule.
+
+![Partner claims, reconciled](results/sheet_preview.png)
+
 **Client (fictional):** Swiftdrop, a last-mile delivery operator.
 **My role:** policy design, parser for messy partner files, reconciliation engine, Google Sheets write-back, tests.
 **Stack:** Python (standard library), Google Sheets API, GitHub Actions. Runs on synthetic data.
