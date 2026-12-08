@@ -1,7 +1,7 @@
 # Suong Tran: AI Automation & Analytics Solutions
 
 I design and build automation systems end to end: from a messy manual process to a pipeline,
-bot or app that runs every day on its own, with the data to prove it works.
+bot or app that runs every day on its own, tested before anyone relies on it.
 
 ## Experience, in short
 
@@ -30,8 +30,10 @@ the same loop each time:
 
 ## Case studies
 
-All five case studies describe one fictional company, **Swiftdrop**, a last-mile delivery
-operator. Case 01 is the solution design; cases 02 to 05 are the components it calls for.
+All five case studies follow one scenario: a last-mile delivery company. Case 01 is the
+solution design; cases 02 to 05 are the components it calls for. The same patterns fit any team
+that runs on orders, forms, partner files or daily numbers: e-commerce, logistics, finance
+operations, marketplaces.
 
 | # | Case study | What it shows |
 |---|---|---|
@@ -56,6 +58,3 @@ I work asynchronously: written updates, recorded demos and a shared task board.
 n8n · Make · Zapier · Python · Airflow · Google Apps Script · GitHub Actions ·
 BigQuery · SQL · Claude / OpenAI API · Telegram bots · dashboards
 
----
-
-Every demo here runs on synthetic data. No employer data, code or internal figures are used.

@@ -14,9 +14,9 @@ each order leaves with one verdict and a reason anyone can understand.
 **What you get:** the checks, the AI review step, a daily summary, an alert when too much is
 blocked, and a test set that measures the gate on every change.
 
-**Client (fictional):** Swiftdrop, a last-mile delivery operator in Ho Chi Minh City.
+**Scenario:** a last-mile delivery operator in Ho Chi Minh City.
 **My role:** rule design, AI reviewer, evaluation harness, CI.
-**Stack:** Python, Claude API (structured output), GitHub Actions. Runs on synthetic data.
+**Stack:** Python, Claude API (structured output), GitHub Actions.
 
 ## The problem
 

@@ -20,7 +20,7 @@ def message(table, day):
     week = table.get((prev, "ALL"))
     found = alerts(table, day)
     d = date.fromisoformat(day)
-    lines = [f"<b>Swiftdrop daily · {d:%a %d %b %Y}</b>", ""]
+    lines = [f"<b>Daily ops report · {d:%a %d %b %Y}</b>", ""]
     for m in ("orders", "on_time_rate", "failed_rate", "avg_delivery_min"):
         delta = ""
         if week:

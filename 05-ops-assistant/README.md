@@ -16,7 +16,7 @@ off on, and a question set to test it before anyone relies on it.
 
 ## How it works
 
-**Client (fictional):** Swiftdrop, a last-mile delivery operator.
+**Scenario:** a last-mile delivery operator.
 **My role:** metric definitions, approved queries, question router, safety rules, evaluation, tests.
 **Stack:** Python, SQLite (stands in for the warehouse), Claude tool use as an optional brain.
 

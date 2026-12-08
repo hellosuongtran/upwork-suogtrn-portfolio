@@ -1,4 +1,4 @@
-"""Swiftdrop's claim policy. Each claim type has one function that returns
+"""The company's claim policy. Each claim type has one function that returns
 (amount owed in VND, reason). The verdict follows from owed versus claimed."""
 from datetime import date, datetime, time, timedelta
 

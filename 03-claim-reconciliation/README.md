@@ -14,9 +14,9 @@ system cannot read for certain are left for a person, never guessed.
 **What you get:** the policy written as clear rules, the matching engine, the write-back to
 Google Sheets, and tests for every rule.
 
-**Client (fictional):** Swiftdrop, a last-mile delivery operator.
+**Scenario:** a last-mile delivery operator.
 **My role:** policy design, parser for messy partner files, reconciliation engine, Google Sheets write-back, tests.
-**Stack:** Python (standard library), Google Sheets API, GitHub Actions. Runs on synthetic data.
+**Stack:** Python (standard library), Google Sheets API, GitHub Actions.
 
 ## The problem
 

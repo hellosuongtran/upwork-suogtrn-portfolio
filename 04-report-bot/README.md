@@ -15,7 +15,7 @@ flag anything, tuned on your own history before go-live.
 
 ## How it works
 
-**Client (fictional):** Swiftdrop, a last-mile delivery operator.
+**Scenario:** a last-mile delivery operator.
 **My role:** metric definitions, alert rules, chart and message design, scheduling, tests.
 **Stack:** Python, matplotlib, Telegram Bot API (standard library HTTP), GitHub Actions.
 

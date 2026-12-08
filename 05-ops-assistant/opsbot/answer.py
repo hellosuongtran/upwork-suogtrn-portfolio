@@ -31,7 +31,7 @@ TEXT = {
             "vi": "Mình chỉ đưa số, không kết luận nguyên nhân. Thử hỏi: \"đơn thất bại theo ngày quận 7 7 ngày qua\"."},
     "not_in_data": {"en": "Revenue, prices and fees are not in the data I can read.",
                     "vi": "Doanh thu, giá và phí không nằm trong dữ liệu mình được đọc."},
-    "unknown_district": {"en": "Swiftdrop serves six districts: {d}.", "vi": "Swiftdrop chỉ phục vụ 6 khu vực: {d}."},
+    "unknown_district": {"en": "We serve six districts: {d}.", "vi": "Hiện phục vụ 6 khu vực: {d}."},
     "out_of_scope": {"en": "I answer questions about orders, deliveries, COD and drivers. For example: \"failed rate in "
                            "District 7 last week\".",
                      "vi": "Mình trả lời về đơn, giao hàng, COD và tài xế. Ví dụ: \"tỉ lệ giao thất bại quận 7 tuần trước\"."},
@@ -49,7 +49,7 @@ TEXT = {
                "vi": "Cho khoảng thời gian nào? Ví dụ hôm qua, tuần trước, tháng này hoặc 15/11."},
     "second_period": {"en": "Compared with which period? Name both, e.g. \"this week vs last week\".",
                       "vi": "So với khoảng nào? Nêu cả hai, ví dụ \"tuần này so với tuần trước\"."},
-    "which_district": {"en": "Which district? Swiftdrop serves {d}.", "vi": "Khu vực nào? Swiftdrop phục vụ {d}."},
+    "which_district": {"en": "Which district? We serve {d}.", "vi": "Khu vực nào? Hiện phục vụ {d}."},
     "rate_unknown": {"en": "The rates I have are failed rate, on-time rate and late rate, and the only average is "
                            "delivery time. For anything else I can give the count, e.g. \"cancelled orders this week\".",
                      "vi": "Mình có tỉ lệ giao thất bại, tỉ lệ đúng giờ, tỉ lệ giao trễ, và chỉ có trung bình thời gian "

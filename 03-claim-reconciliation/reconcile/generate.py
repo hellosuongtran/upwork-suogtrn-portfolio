@@ -1,4 +1,4 @@
-"""Generate a month of synthetic Swiftdrop orders, the COD remittance ledger, and a
+"""Generate a month of synthetic delivery orders, the COD remittance ledger, and a
 partner claim file written the way partners write them. labels.csv holds the verdict
 and amount each claim should get, set per scenario rather than by running the policy."""
 import argparse

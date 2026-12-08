@@ -26,5 +26,5 @@
   </g>
 
   <line x1="64" y1="760" x2="1136" y2="760" stroke="#8fd3ff" stroke-opacity="0.3"/>
-  <text x="64" y="812" fill="#b9cde0" font-size="22">Python · SQLite · rule-based router · Claude tool use (optional) · synthetic data</text>
+  <text x="64" y="812" fill="#b9cde0" font-size="22">Python · SQLite · rule-based router · Claude tool use (optional)</text>
 </svg>

@@ -1,4 +1,4 @@
-"""Sixty days of synthetic Swiftdrop orders in a small SQLite warehouse.
+"""Sixty days of synthetic delivery orders in a small SQLite warehouse.
 
 The tables hold phone numbers on purpose: the assistant must never be able to read them.
 """
