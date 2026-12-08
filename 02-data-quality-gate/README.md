@@ -74,7 +74,7 @@ reading, not pattern matching:
 | Vague address with a landmark word | "near the market, ask for Mrs Lan" | fix |
 | Pin at a district edge, explained | "…, building on the District 3 boundary, confirmed by phone" | pass |
 
-These 63 orders are what the AI reviewer is for. Its score on them is not in yet: the Claude run will be added here next to the baseline.
+These 63 orders are what the AI reviewer is for. The Claude reviewer is built and wired into the gate (`--reviewer claude`), but this demo does not report a score for it.
 
 ## Run it
 
