@@ -1,0 +1,8 @@
+Claim No,Ma don,Loai claim,So tien,Ngay gui,verdict,approved_vnd,reason
+CL-0001,Đơn SD202635,Hư hỏng,"4,891,000 VND",2026-11-02,partial,1500000,"no driver report, filed within 2 days: half of 3,000,000"
+CL-0002,SD202125,Hàng bể vỡ,1.381.000,03/11/2026,approve,1381000,damage recorded by the driver at delivery
+CL-0003, sd201939 ,Tính sai cước,17000,2026-11-03,reject,0,"billed 100,000 matches tariff 100,000"
+CL-0004,SD202824,Hư hỏng,2322000,03/11/2026,approve,2322000,damage recorded by the driver at delivery
+CL-0005,SD201306,Hư hỏng,458.000,04/11/2026,approve,458000,damage recorded by the driver at delivery
+CL-0006,SD200557,Mất hàng,3851000,04/11/2026,partial,3000000,"parcel lost; declared 3,851,000, cap 3,000,000"
+CL-0007,SD201262,cod missing,1992000,2026-11-05,approve,1992000,"COD 1,992,000 collected and not remitted"
