@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Helvetica, Arial, sans-serif">
-  <rect width="1200" height="900" fill="#0a2540"/>
-  <text x="64" y="104" fill="#8fd3ff" font-size="28" font-weight="600">Automated claim reconciliation</text>
+  <rect width="1200" height="900" fill="#1F4D3A"/>
+  <text x="64" y="104" fill="#CFE3C2" font-size="28" font-weight="600">Automated claim reconciliation</text>
   <text x="64" y="172" fill="#ffffff" font-size="54" font-weight="300">A month of partner claims,</text>
   <text x="64" y="236" fill="#ffffff" font-size="54" font-weight="300">settled line by line in seconds</text>
 
   <g font-size="20" fill="#ffffff">
-    <text x="64" y="330" fill="#b9cde0" font-size="24">Partner file, as it arrives</text>
-    <rect x="64" y="350" width="470" height="300" rx="10" fill="none" stroke="#8fd3ff" stroke-dasharray="6 6"/>
+    <text x="64" y="330" fill="#B9CBB3" font-size="24">Partner file, as it arrives</text>
+    <rect x="64" y="350" width="470" height="300" rx="10" fill="none" stroke="#CFE3C2" stroke-dasharray="6 6"/>
     <text x="88" y="396">order id, in any format</text>
     <text x="88" y="446">claim type, Vietnamese or English</text>
     <text x="88" y="496">amount, with dots, commas or none</text>
@@ -14,17 +14,17 @@
     <text x="88" y="596">notes, free text</text>
   </g>
 
-  <path d="M556 500 L630 500" stroke="#ff5c8a" stroke-width="6"/>
-  <path d="M620 484 L650 500 L620 516 Z" fill="#ff5c8a"/>
+  <path d="M556 500 L630 500" stroke="#E9C46A" stroke-width="6"/>
+  <path d="M620 484 L650 500 L620 516 Z" fill="#E9C46A"/>
 
   <g font-size="21" font-weight="600">
-    <text x="672" y="330" fill="#b9cde0" font-size="24" font-weight="400">One verdict, amount and reason each</text>
-    <rect x="672" y="350" width="464" height="64" rx="8" fill="#8fd3ff"/><text x="696" y="390" fill="#0a2540">approve · amount · reason</text>
-    <rect x="672" y="428" width="464" height="64" rx="8" fill="#ffffff"/><text x="696" y="468" fill="#0a2540">partial · amount · reason</text>
-    <rect x="672" y="506" width="464" height="64" rx="8" fill="#8fd3ff"/><text x="696" y="546" fill="#0a2540">reject · reason</text>
-    <rect x="672" y="584" width="464" height="64" rx="8" fill="#ff5c8a"/><text x="696" y="624" fill="#0a2540">needs review · held for a person</text>
+    <text x="672" y="330" fill="#B9CBB3" font-size="24" font-weight="400">One verdict, amount and reason each</text>
+    <rect x="672" y="350" width="464" height="64" rx="8" fill="#CFE3C2"/><text x="696" y="390" fill="#1F4D3A">approve · amount · reason</text>
+    <rect x="672" y="428" width="464" height="64" rx="8" fill="#ffffff"/><text x="696" y="468" fill="#1F4D3A">partial · amount · reason</text>
+    <rect x="672" y="506" width="464" height="64" rx="8" fill="#CFE3C2"/><text x="696" y="546" fill="#1F4D3A">reject · reason</text>
+    <rect x="672" y="584" width="464" height="64" rx="8" fill="#E9C46A"/><text x="696" y="624" fill="#1F4D3A">needs review · held for a person</text>
   </g>
 
-  <line x1="64" y1="760" x2="1136" y2="760" stroke="#8fd3ff" stroke-opacity="0.3"/>
-  <text x="64" y="812" fill="#b9cde0" font-size="22">Python · policy as code · Google Sheets API · GitHub Actions</text>
+  <line x1="64" y1="760" x2="1136" y2="760" stroke="#CFE3C2" stroke-opacity="0.3"/>
+  <text x="64" y="812" fill="#B9CBB3" font-size="22">Python · policy as code · Google Sheets API · GitHub Actions</text>
 </svg>

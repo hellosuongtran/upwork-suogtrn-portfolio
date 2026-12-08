@@ -3,282 +3,360 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suong Tran | Data & AI Automation</title>
-<meta name="description" content="Data pipelines, AI workflows, automation, chatbots and dashboards that run on their own. Five case studies with working code.">
+<title>Suong Tran | Data, Maps &amp; AI Automation</title>
+<meta name="description" content="Suong Tran: data analyst with 5+ years in large-scale data, maps and dispatching. I build data pipelines, AI workflows, automation, chatbots and websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #0a2540; --navy-2: #12355b; --ink: #1a2433; --muted: #5b6878;
-    --line: #e3e8ef; --bg: #f7f9fc; --sky: #8fd3ff; --pink: #ff5c8a; --white: #fff;
+    --sand: #EFE6D6;      /* page */
+    --dune: #E3D6BF;      /* panels, map streets */
+    --paper: #F8F3EA;     /* raised surfaces */
+    --forest: #1F4D3A;    /* primary */
+    --leaf: #3F7D5A;      /* secondary green */
+    --sage: #CFE3C2;      /* soft green */
+    --ink: #1C2A21;       /* text */
+    --bark: #6B5F4D;      /* muted text */
+    --gold: #E9C46A;      /* single highlight */
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-         color: var(--ink); background: var(--white); line-height: 1.6; font-size: 17px; }
-  a { color: var(--navy-2); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  body { margin: 0; background: var(--sand); color: var(--ink); font: 400 17px/1.65 var(--body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--forest); }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { font-family: var(--display); color: var(--forest); margin: 0; }
+  h2 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+  section { padding: 104px 0; }
+  .section-head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+  .section-head p { margin: 0; color: var(--bark); max-width: 56ch; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(10,37,64,.96); backdrop-filter: blur(6px); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  nav .brand { color: var(--white); font-weight: 700; text-decoration: none; }
-  nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
-  nav ul a { color: #c9d6e6; text-decoration: none; font-size: 15px; }
-  nav ul a:hover { color: var(--white); }
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(239,230,214,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--dune); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--forest); font: 700 18px var(--display); }
+  .mark i { width: 34px; height: 34px; border-radius: 50%; background: var(--forest); color: var(--sand); display: grid; place-items: center; font-style: normal; font-size: 14px; }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: 15px; }
+  nav ul a:hover { color: var(--leaf); }
 
-  header.hero { background: var(--navy); color: var(--white); padding: 88px 0 96px; }
-  .eyebrow { color: var(--sky); font-weight: 600; font-size: 15px; letter-spacing: .02em; margin: 0 0 16px; }
-  .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; margin: 0 0 22px; max-width: 820px; font-weight: 700; }
-  .hero p.lead { font-size: 20px; color: #c9d6e6; max-width: 700px; margin: 0 0 36px; }
-  .btn { display: inline-block; padding: 13px 24px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 16px; }
-  .btn-primary { background: var(--pink); color: var(--white); }
-  .btn-ghost { color: var(--white); border: 1px solid #3d5a7d; margin-left: 10px; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 64px; border-top: 1px solid #23476f; padding-top: 32px; }
-  .stat b { display: block; font-size: 30px; color: var(--white); }
-  .stat span { color: #9fb3c8; font-size: 15px; }
+  /* hero: name over a delivery map, career as the route */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 0; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; }
+  .hero .hello { font: 500 20px var(--body); color: var(--leaf); margin: 0 0 6px; }
+  .hero h1 { font-size: clamp(64px, 11vw, 148px); line-height: .88; font-weight: 800; letter-spacing: -0.045em; }
+  .hero .role { font: 600 clamp(20px, 2.2vw, 26px)/1.3 var(--display); color: var(--ink); margin: 26px 0 18px; max-width: 24ch; }
+  .hero .intro { color: var(--bark); max-width: 46ch; margin: 0 0 34px; }
+  .btn { display: inline-block; font: 600 16px var(--body); text-decoration: none; padding: 14px 26px; border-radius: 999px; }
+  .btn-solid { background: var(--forest); color: var(--paper); }
+  .btn-solid:hover { background: var(--leaf); }
+  .btn-line { border: 2px solid var(--forest); color: var(--forest); margin-left: 10px; }
+  .btn-line:hover { background: var(--forest); color: var(--paper); }
+  .map { width: 100%; height: auto; }
+  .map .street { stroke: var(--dune); stroke-width: 10; fill: none; stroke-linecap: round; }
+  .map .alley { stroke: var(--dune); stroke-width: 4; fill: none; stroke-linecap: round; }
+  .map .river { stroke: var(--sage); stroke-width: 26; fill: none; stroke-linecap: round; }
+  .map .park { fill: var(--sage); opacity: .7; }
+  .map .route { stroke: var(--forest); stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round;
+                stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 2.4s .3s ease-out forwards; }
+  .map .pin circle.outer { fill: var(--paper); stroke: var(--forest); stroke-width: 4; }
+  .map .pin circle.inner { fill: var(--forest); }
+  .map .pin.now circle.outer { fill: var(--gold); }
+  .map .pin { opacity: 0; animation: pop .4s ease-out forwards; }
+  .map .pin text { font: 700 17px var(--display); fill: var(--forest); }
+  .map .pin text.yr { font: 500 14px var(--body); fill: var(--bark); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .map .route { animation: none; stroke-dashoffset: 0; }
+    .map .pin { animation: none; opacity: 1; }
+  }
+  .ticker { margin-top: 56px; background: var(--forest); color: var(--sand); }
+  .ticker .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .ticker div.cell { padding: 26px 24px 26px 0; }
+  .ticker b { display: block; font: 800 34px/1 var(--display); color: var(--gold); margin-bottom: 6px; }
+  .ticker span { font-size: 15px; color: #D9E5D2; }
 
-  section { padding: 88px 0; }
-  section.alt { background: var(--bg); }
-  h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.2; margin: 0 0 14px; color: var(--navy); }
-  .sub { color: var(--muted); max-width: 680px; margin: 0 0 48px; font-size: 18px; }
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: start; }
+  .about-text p { font-size: 19px; margin: 0 0 20px; max-width: 62ch; }
+  .about-text p:first-child { font: 600 clamp(24px, 2.6vw, 30px)/1.35 var(--display); color: var(--forest); }
+  .facts { background: var(--paper); border-radius: 20px; padding: 32px; }
+  .facts dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 14px 20px; }
+  .facts dt { color: var(--bark); font-size: 15px; }
+  .facts dd { margin: 0; font-weight: 600; }
+  .facts .jobs { margin: 24px 0 0; padding: 24px 0 0; border-top: 1px solid var(--dune); list-style: none; }
+  .facts .jobs li { display: grid; grid-template-columns: 1fr auto; padding: 6px 0; }
+  .facts .jobs li span { color: var(--bark); font-size: 15px; }
 
-  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .service { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
-  .service h3 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
-  .service p { margin: 0; color: var(--muted); font-size: 16px; }
-  .service .tag { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--sky); margin-right: 8px; }
-  .service:nth-child(even) .tag { background: var(--pink); }
+  /* tech stack */
+  #stack { background: var(--paper); }
+  .stack-row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--dune); align-items: baseline; }
+  .stack-row:last-child { border-bottom: 1px solid var(--dune); }
+  .stack-row h3 { font-size: 21px; font-weight: 700; }
+  .stack-row ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .stack-row li { background: var(--sand); border-radius: 999px; padding: 6px 16px; font-weight: 500; font-size: 16px; }
+  .stack-row.ai li { background: var(--sage); color: var(--forest); }
 
-  .case { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 48px 0; border-top: 1px solid var(--line); }
-  .case:first-of-type { border-top: 0; padding-top: 0; }
-  .case img { width: 100%; border-radius: 12px; display: block; box-shadow: 0 12px 32px rgba(10,37,64,.16); }
-  .case.flip .media { order: 2; }
-  .case .num { color: var(--pink); font-weight: 700; font-size: 15px; }
-  .case h3 { font-size: 26px; line-height: 1.25; margin: 6px 0 16px; color: var(--navy); }
-  .case dl { margin: 0 0 18px; }
-  .case dt { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 12px; }
-  .case dd { margin: 4px 0 0; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
-  .chips li { background: #eaf1f8; color: var(--navy-2); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
-  .case a.code { font-weight: 600; text-decoration: none; }
-  .case a.code:hover { text-decoration: underline; }
+  /* skills */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+  .skill { padding: 28px 0; border-top: 2px solid var(--forest); }
+  .skill h3 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .skill p { margin: 0; color: var(--bark); max-width: 48ch; }
+  .skill.lead { grid-column: 1 / -1; background: var(--forest); border: 0; border-radius: 24px; padding: 40px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; margin-bottom: 16px; }
+  .skill.lead h3 { color: var(--gold); font-size: clamp(28px, 3vw, 36px); }
+  .skill.lead p { color: #D9E5D2; font-size: 18px; }
 
-  .xp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .job { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
-  .job h3 { margin: 0; font-size: 19px; color: var(--navy); }
-  .job .when { color: var(--muted); font-size: 15px; margin: 2px 0 14px; }
-  .job ul { margin: 0; padding-left: 18px; }
-  .job li { margin-bottom: 8px; font-size: 16px; }
+  /* projects */
+  #projects { background: var(--dune); }
+  .project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; background: var(--paper); border-radius: 24px; padding: 28px; margin-bottom: 28px; }
+  .project:nth-of-type(even) { grid-template-columns: 1fr 1.1fr; }
+  .project:nth-of-type(even) .shot { order: 2; }
+  .project .shot img { border-radius: 16px; }
+  .project h3 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 700; line-height: 1.15; margin-bottom: 14px; }
+  .project p { margin: 0 0 12px; }
+  .project .ba { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 18px; }
+  .project .ba dt { font: 700 15px var(--display); color: var(--leaf); padding-top: 2px; }
+  .project .ba dd { margin: 0; }
+  .project .meta { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 20px; }
+  .project .meta li { font-size: 14px; font-weight: 500; border: 1px solid var(--dune); border-radius: 999px; padding: 3px 12px; color: var(--bark); }
+  .project a.code { font-weight: 600; }
 
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
-  .step { border-top: 3px solid var(--navy); padding-top: 18px; }
-  .step::before { counter-increment: s; content: "0" counter(s); color: var(--pink); font-weight: 700; }
-  .step h3 { margin: 6px 0 6px; font-size: 19px; color: var(--navy); }
-  .step p { margin: 0; color: var(--muted); font-size: 16px; }
+  /* end */
+  .end { background: var(--forest); color: var(--sand); padding: 112px 0 48px; }
+  .end h2 { color: var(--sand); font-size: clamp(48px, 8vw, 104px); line-height: .92; letter-spacing: -0.04em; max-width: 12ch; }
+  .end p { font-size: 19px; color: #D9E5D2; max-width: 52ch; margin: 28px 0 36px; }
+  .end .btn-solid { background: var(--gold); color: var(--forest); }
+  .end .btn-solid:hover { background: var(--sand); }
+  .end .btn-line { border-color: var(--sand); color: var(--sand); }
+  .end .btn-line:hover { background: var(--sand); color: var(--forest); }
+  .end footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid rgba(239,230,214,.25); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: #B9CBB3; }
+  .end footer a { color: #D9E5D2; }
 
-  .tools { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
-  .tools li { border: 1px solid var(--line); background: var(--white); border-radius: 8px; padding: 8px 14px; font-size: 15px; }
-
-  footer.cta { background: var(--navy); color: var(--white); padding: 80px 0; text-align: center; }
-  footer.cta h2 { color: var(--white); }
-  footer.cta p { color: #c9d6e6; max-width: 600px; margin: 0 auto 32px; font-size: 18px; }
-  .fine { color: #7f95ad; font-size: 14px; margin-top: 40px; }
-
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     nav ul { display: none; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .services, .xp { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .case, .case.flip { grid-template-columns: 1fr; gap: 24px; }
-    .case.flip .media { order: 0; }
-    .btn-ghost { margin: 12px 0 0; }
+    section { padding: 72px 0; }
+    .hero-grid, .about-grid, .section-head, .skills, .skill.lead,
+    .project, .project:nth-of-type(even) { grid-template-columns: 1fr; }
+    .project:nth-of-type(even) .shot { order: 0; }
+    .section-head { gap: 16px; margin-bottom: 36px; }
+    .ticker .wrap { grid-template-columns: 1fr 1fr; }
+    .stack-row { grid-template-columns: 1fr; gap: 10px; }
+    .btn-line { margin: 12px 0 0; }
+    .project { padding: 18px; gap: 20px; }
   }
 </style>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">Suong Tran</a>
+    <a class="mark" href="#top"><i>ST</i>Suong Tran</a>
     <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#work">Case studies</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#process">How I work</a></li>
+      <li><a href="#about">About me</a></li>
+      <li><a href="#stack">Tech stack</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Data &amp; AI automation · Ho Chi Minh City · works remotely</p>
-    <h1>I turn manual, data-heavy work into systems that run on their own.</h1>
-    <p class="lead">Data pipelines, AI workflows, chatbots, dashboards and small web apps, tested before anyone relies on them. The routine work runs on a schedule; your team only handles the exceptions.</p>
-    <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0148bb6d74e4873c44">Hire me on Upwork</a>
-    <a class="btn btn-ghost" href="#work">See the case studies</a>
-    <div class="stats">
-      <div class="stat"><b>5 years</b><span>in data, across fintech and mobility</span></div>
-      <div class="stat"><b>50+</b><span>automated dashboards built at Timo Digital Bank</span></div>
-      <div class="stat"><b>&gt;20%</b><span>cut in 3rd-party Map API cost at Be Group</span></div>
-      <div class="stat"><b>1–2 weeks</b><span>to a first working version on your data</span></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hello">Hi, I'm</p>
+      <h1>Suong<br>Tran</h1>
+      <p class="role">Data analyst who builds maps, pipelines and AI automation.</p>
+      <p class="intro">5+ years turning large-scale data into products and operations that run better, from routing and dispatching to bank dashboards. Now I build the same things for clients: pipelines, AI workflows, chatbots and small web apps.</p>
+      <a class="btn btn-solid" href="https://www.upwork.com/freelancers/~0148bb6d74e4873c44">Work with me on Upwork</a>
+      <a class="btn btn-line" href="#projects">See my projects</a>
+    </div>
+
+    <svg class="map" viewBox="0 0 560 520" role="img" aria-label="A city map with a route through four pins: Innity 2022, Timo 2023, Be Group 2025, Ahamove 2026">
+      <rect class="park" x="330" y="40" width="150" height="110" rx="26"/>
+      <rect class="park" x="40" y="360" width="120" height="96" rx="22"/>
+      <path class="river" d="M-20 250 C 110 210, 170 300, 290 270 S 470 190, 600 230"/>
+      <path class="street" d="M60 0 V520 M200 0 V520 M330 0 V520 M470 0 V520 M0 90 H560 M0 180 H560 M0 340 H560 M0 450 H560"/>
+      <path class="alley" d="M130 0 V520 M265 0 V520 M400 0 V520 M0 135 H560 M0 395 H560 M0 40 L560 500"/>
+      <path class="route" d="M95 450 H200 V340 H330 V250 Q330 180 400 180 H470 V90"/>
+      <g class="pin" style="animation-delay:.4s" transform="translate(95 450)">
+        <circle class="outer" r="16"/><circle class="inner" r="6"/>
+        <text x="-30" y="-28">Innity</text><text class="yr" x="-30" y="-46">2022</text>
+      </g>
+      <g class="pin" style="animation-delay:1s" transform="translate(200 340)">
+        <circle class="outer" r="16"/><circle class="inner" r="6"/>
+        <text x="-44" y="-28">Timo</text><text class="yr" x="-44" y="-46">2023</text>
+      </g>
+      <g class="pin" style="animation-delay:1.7s" transform="translate(330 250)">
+        <circle class="outer" r="16"/><circle class="inner" r="6"/>
+        <text x="24" y="38">Be Group</text><text class="yr" x="24" y="56">2025</text>
+      </g>
+      <g class="pin now" style="animation-delay:2.5s" transform="translate(470 90)">
+        <circle class="outer" r="20"/><circle class="inner" r="7"/>
+        <text x="-112" y="-30">Ahamove</text><text class="yr" x="-112" y="-50">2026, now</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="ticker">
+    <div class="wrap">
+      <div class="cell"><b>5+ years</b><span>in data, fintech and mobility</span></div>
+      <div class="cell"><b>&gt;20%</b><span>cut in 3rd-party Map API cost</span></div>
+      <div class="cell"><b>38% to 25%</b><span>pickup override rate at Be Group</span></div>
+      <div class="cell"><b>50+</b><span>automated dashboards at Timo</span></div>
     </div>
   </div>
 </header>
 
-<section id="services" class="alt">
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <p>I have spent more than five years working with data, most of it large-scale, and my strongest ground is maps.</p>
+      <p>At Ahamove (last-mile delivery) I own analytics for the platform team: the map stack (POI, geocoding, routing) and dispatching. Before that, at Be Group, I worked with PMs, engineers and data scientists on search and routing: cutting Map API cost by more than 20%, bringing the pickup override rate from 38% to 25%, and building models that catch mislocated deliveries before dispatch.</p>
+      <p>At Timo Digital Bank I built 50+ automated dashboards and the pipelines behind them. I work AI-first, with Claude and Cursor, to automate the repetitive parts and ship faster.</p>
+    </div>
+    <aside class="facts" aria-label="Quick facts">
+      <dl>
+        <dt>Based in</dt><dd>Ho Chi Minh City, works remotely</dd>
+        <dt>Focus</dt><dd>Maps, geo data and dispatching</dd>
+        <dt>Industries</dt><dd>Logistics, ride-hailing, fintech</dd>
+        <dt>Education</dt><dd>BBA, University of Economics HCMC</dd>
+      </dl>
+      <ul class="jobs">
+        <li>Data Analyst, Ahamove <span>2026 to now</span></li>
+        <li>Product Data Analyst, Be Group <span>2025 to 2026</span></li>
+        <li>Product Data Analyst, Timo <span>2023 to 2025</span></li>
+        <li>Strategy &amp; Planning, Innity <span>2022 to 2023</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="stack">
   <div class="wrap">
-    <h2>What I can build for you</h2>
-    <p class="sub">Each of these is shown in a case study below, with the code behind it.</p>
-    <div class="services">
-      <div class="service"><h3><span class="tag"></span>Data pipelines &amp; dashboards</h3><p>Scheduled jobs that pull, clean and model your data, and dashboards your team reads every morning.</p></div>
-      <div class="service"><h3><span class="tag"></span>AI workflows</h3><p>Rules settle the clear cases; an LLM (Claude / OpenAI) reviews only the unclear ones and explains each verdict.</p></div>
-      <div class="service"><h3><span class="tag"></span>Automation workflows</h3><p>Partner files, forms and spreadsheets processed on a schedule and written back to Google Sheets.</p></div>
-      <div class="service"><h3><span class="tag"></span>Chatbots &amp; assistants</h3><p>Telegram or internal bots that answer questions from your data, with the query behind every number.</p></div>
-      <div class="service"><h3><span class="tag"></span>Alerts &amp; reports</h3><p>A morning report with a chart, and a flag only when a number really moves.</p></div>
-      <div class="service"><h3><span class="tag"></span>Websites &amp; small apps</h3><p>Built end to end with AI-assisted development (Claude, Cursor), from design to launch.</p></div>
+    <div class="section-head">
+      <h2>Tech stack</h2>
+      <p>The tools I use day to day, at work and on client projects.</p>
+    </div>
+    <div class="stack-row"><h3>Languages</h3><ul><li>SQL</li><li>Python</li></ul></div>
+    <div class="stack-row"><h3>Data platform</h3><ul><li>BigQuery</li><li>ClickHouse</li><li>PostgreSQL</li><li>Elasticsearch</li><li>dbt</li><li>Airflow</li><li>AWS</li></ul></div>
+    <div class="stack-row"><h3>BI &amp; monitoring</h3><ul><li>Power BI</li><li>Tableau</li><li>Apache Superset</li><li>Grafana</li><li>Kibana</li></ul></div>
+    <div class="stack-row ai"><h3>AI &amp; automation</h3><ul><li>Claude</li><li>Claude API</li><li>Cursor</li><li>Google Sheets API</li><li>Telegram bots</li><li>GitHub Actions</li></ul></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What I can do for you</h2>
+      <p>Seven kinds of work, each backed by real experience or a project below.</p>
+    </div>
+    <div class="skills">
+      <div class="skill lead">
+        <h3>Maps &amp; geo data</h3>
+        <p>POI quality, geocoding, routing diagnostics, ETA and dispatching metrics. Finding wrong pins and bad addresses before a driver does.</p>
+      </div>
+      <div class="skill"><h3>Data pipelines &amp; dashboards</h3><p>Scheduled jobs that pull, clean and model your data, and dashboards your team actually reads.</p></div>
+      <div class="skill"><h3>AI workflows</h3><p>Rules settle the clear cases; an LLM reviews only the unclear ones and explains each verdict.</p></div>
+      <div class="skill"><h3>Automation workflows</h3><p>Partner files, forms and spreadsheets processed on a schedule and written back to Google Sheets.</p></div>
+      <div class="skill"><h3>Chatbots</h3><p>Telegram or internal assistants that answer from your data, with the query behind every number.</p></div>
+      <div class="skill"><h3>Reports &amp; alerts</h3><p>A morning report with a chart, and a flag only when a number really moves.</p></div>
+      <div class="skill"><h3>Websites &amp; small apps</h3><p>Built end to end with AI-assisted development, from design to launch.</p></div>
     </div>
   </div>
 </section>
 
-<section id="work">
+<section id="projects">
   <div class="wrap">
-    <h2>Case studies</h2>
-    <p class="sub">All five follow one scenario, a last-mile delivery company, and run on synthetic data. The same patterns fit any team that runs on orders, forms, partner files or daily numbers: e-commerce, logistics, finance operations, marketplaces.</p>
-
-    <article class="case">
-      <div class="media"><img src="assets/01-e2e-solution-design.svg" alt="From six manual tools to one automated ops system" loading="lazy"></div>
-      <div>
-        <span class="num">01 · Discovery &amp; design</span>
-        <h3>Not sure where to start? A plan that ranks what to automate first</h3>
-        <dl>
-          <dt>Before</dt><dd>Six tools, daily manual exports, errors found by the customer, and a request for "a chatbot" that would have answered from messy data.</dd>
-          <dt>After</dt><dd>One map of how work flows today, a ranked list of what to automate first, an architecture that fits together, and a week-by-week plan with costs.</dd>
-        </dl>
-        <ul class="chips"><li>Discovery</li><li>Architecture</li><li>Roadmap &amp; cost</li><li>BigQuery · Airflow · n8n</li></ul>
-        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/01-e2e-solution-design">Read the design →</a>
-      </div>
-    </article>
-
-    <article class="case flip">
-      <div class="media"><img src="assets/02-data-quality-gate.svg" alt="Bad orders stopped before they reach a driver" loading="lazy"></div>
-      <div>
-        <span class="num">02 · AI workflow</span>
-        <h3>Stop bad data at the door, with an AI reviewer for the unclear cases</h3>
-        <dl>
-          <dt>Before</dt><dd>Wrong pins, unclear addresses and duplicates reach drivers; someone finds out when the trip has already failed.</dd>
-          <dt>After</dt><dd>Every new order is checked before dispatch. Rules stop the clear problems, an AI reads the unclear ones, and each order leaves with one verdict (pass, fix or block) and a reason. If the AI is unavailable, orders wait for a person instead of passing.</dd>
-        </dl>
-        <ul class="chips"><li>Python</li><li>Claude API</li><li>Structured output</li><li>GitHub Actions</li></ul>
-        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/02-data-quality-gate">See the code →</a>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="media"><img src="assets/03-claim-reconciliation.svg" alt="A month of partner claims, settled line by line in seconds" loading="lazy"></div>
-      <div>
-        <span class="num">03 · Automation workflow</span>
-        <h3>Settle a month of claims in seconds, straight into your Google Sheet</h3>
-        <dl>
-          <dt>Before</dt><dd>Someone opens each line of the partner's file, looks the order up in three places, applies the policy from memory and types an amount. It takes days, and two people disagree.</dd>
-          <dt>After</dt><dd>The file goes in as the partner sent it; every line comes back with approve, partial or reject, the amount and the reason. Lines that cannot be read for certain are left for a person, never guessed.</dd>
-        </dl>
-        <ul class="chips"><li>Python</li><li>Google Sheets API</li><li>Policy as code</li><li>Tests</li></ul>
-        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/03-claim-reconciliation">See the code →</a>
-      </div>
-    </article>
-
-    <article class="case flip">
-      <div class="media"><img src="assets/04-report-bot.svg" alt="Yesterday's numbers at 07:00, and a flag only when one moves" loading="lazy"></div>
-      <div>
-        <span class="num">04 · Reports &amp; alerts</span>
-        <h3>Yesterday's numbers before the first coffee, on Telegram</h3>
-        <dl>
-          <dt>Before</dt><dd>Every morning someone exports yesterday's numbers, builds a chart, screenshots it into the team chat, and nobody can tell at a glance whether a number is bad.</dd>
-          <dt>After</dt><dd>At 07:00 a message lands in the team's group: four numbers, a chart, and a red line only when something is out of its usual range, saying where and by how much.</dd>
-        </dl>
-        <ul class="chips"><li>Python</li><li>Telegram Bot API</li><li>Anomaly rules</li><li>Scheduling</li></ul>
-        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/04-report-bot">See the code →</a>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="media"><img src="assets/05-ops-assistant.svg" alt="Ask the data in chat, get a number you can trace" loading="lazy"></div>
-      <div>
-        <span class="num">05 · Chatbot</span>
-        <h3>Ask your data a question in chat, get a number you can trace</h3>
-        <dl>
-          <dt>Before</dt><dd>"How many failed deliveries in District 7 yesterday?" goes to the one analyst, many times a day, and comes back hours later.</dd>
-          <dt>After</dt><dd>Staff ask in English or Vietnamese and get the number with its period, its base and the query behind it. It asks back when a word is unclear, and it cannot read private data such as phone numbers.</dd>
-        </dl>
-        <ul class="chips"><li>Python</li><li>SQL</li><li>Claude tool use</li><li>Read-only queries</li></ul>
-        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/05-ops-assistant">See the code →</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="experience" class="alt">
-  <div class="wrap">
-    <h2>Where I have done this for real</h2>
-    <p class="sub">Five years of data work inside product and operations teams.</p>
-    <div class="xp">
-      <div class="job">
-        <h3>Ahamove</h3>
-        <p class="when">Data Analyst · last-mile delivery · Aug 2026 – now</p>
-        <ul>
-          <li>Own analytics for the platform team: map stack (POI, geocoding, routing) and dispatching.</li>
-          <li>Defined dispatching metrics with engineers: assign time, acceptance rate, supply coverage.</li>
-          <li>Built near-real-time dashboards on map quality and dispatching health.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Be Group</h3>
-        <p class="when">Product Data Analyst · ride-hailing · Nov 2025 – Jul 2026</p>
-        <ul>
-          <li>Cut 3rd-party Map API cost by more than 20% while holding service quality.</li>
-          <li>Pickup override rate from 38% to 25%, +0.8% GMV across Be services daily.</li>
-          <li>Models that catch 20% of mislocated B2B deliveries before dispatch.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Timo Digital Bank</h3>
-        <p class="when">Product Data Analyst · fintech · May 2023 – Nov 2025</p>
-        <ul>
-          <li>50+ automated dashboards and the data models and pipelines behind them.</li>
-          <li>Real-time tracking of 100K loan applications, with automated anomaly alerts.</li>
-          <li>Time-to-insight for stakeholders cut from days to minutes.</li>
-        </ul>
-      </div>
+    <div class="section-head">
+      <h2>Projects</h2>
+      <p>Five case studies built around one scenario, a last-mile delivery company, on synthetic data. The same patterns fit e-commerce, logistics, finance operations and marketplaces.</p>
     </div>
+
+    <article class="project">
+      <div class="shot"><img src="assets/02-data-quality-gate.svg" alt="Diagram: new orders go through rules, then AI review, and leave as pass, fix or block" loading="lazy"></div>
+      <div>
+        <h3>Data quality gate with AI review</h3>
+        <dl class="ba">
+          <dt>Before</dt><dd>Wrong pins, unclear addresses and duplicates reach drivers, and the trip fails.</dd>
+          <dt>After</dt><dd>Every order is checked before dispatch. Rules stop clear problems, an AI reads the unclear ones, and each order gets one verdict with a reason.</dd>
+        </dl>
+        <ul class="meta"><li>Python</li><li>Claude API</li><li>GitHub Actions</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/02-data-quality-gate">View the code on GitHub</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="assets/05-ops-assistant.svg" alt="Diagram: a question in chat becomes an approved query and an answer with its source" loading="lazy"></div>
+      <div>
+        <h3>Ops assistant: ask your data in chat</h3>
+        <dl class="ba">
+          <dt>Before</dt><dd>The same data questions go to one analyst all day, and answers come back hours later.</dd>
+          <dt>After</dt><dd>Staff ask in English or Vietnamese and get the number with its period and the query behind it. It asks back when unsure and cannot read private data.</dd>
+        </dl>
+        <ul class="meta"><li>Python</li><li>SQL</li><li>Claude tool use</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/05-ops-assistant">View the code on GitHub</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="assets/03-claim-reconciliation.svg" alt="Diagram: a partner claim file becomes a verdict, amount and reason per line" loading="lazy"></div>
+      <div>
+        <h3>Claim reconciliation into Google Sheets</h3>
+        <dl class="ba">
+          <dt>Before</dt><dd>Each claim line is checked by hand in three places. It takes days and two people disagree.</dd>
+          <dt>After</dt><dd>The partner's file goes in as sent; every line comes back with approve, partial or reject, the amount and the reason, in the team's sheet.</dd>
+        </dl>
+        <ul class="meta"><li>Python</li><li>Google Sheets API</li><li>Policy as code</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/03-claim-reconciliation">View the code on GitHub</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="assets/04-report-bot.svg" alt="Diagram: daily numbers become a Telegram message at 07:00 with a flag only when a number moves" loading="lazy"></div>
+      <div>
+        <h3>Daily report bot on Telegram</h3>
+        <dl class="ba">
+          <dt>Before</dt><dd>Someone exports numbers every morning and pastes a chart into the chat.</dd>
+          <dt>After</dt><dd>At 07:00 the group gets four numbers and a chart, with a red line only when something is out of its usual range.</dd>
+        </dl>
+        <ul class="meta"><li>Python</li><li>Telegram Bot API</li><li>Scheduling</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/04-report-bot">View the code on GitHub</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="assets/01-e2e-solution-design.svg" alt="Diagram: six manual tools replaced by one automated ops system" loading="lazy"></div>
+      <div>
+        <h3>End-to-end solution design</h3>
+        <dl class="ba">
+          <dt>Before</dt><dd>Six tools, manual exports, and a request for "a chatbot" on top of messy data.</dd>
+          <dt>After</dt><dd>A map of how work flows today, a ranked list of what to automate first, an architecture, and a week-by-week plan with costs.</dd>
+        </dl>
+        <ul class="meta"><li>Discovery</li><li>Architecture</li><li>Roadmap</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/01-e2e-solution-design">Read the design on GitHub</a>
+      </div>
+    </article>
   </div>
 </section>
 
-<section id="process">
+<section class="end" id="contact">
   <div class="wrap">
-    <h2>How I work</h2>
-    <p class="sub">Asynchronous by default: written updates, recorded demos and a shared task board.</p>
-    <div class="steps">
-      <div class="step"><h3>Discovery</h3><p>Fixed price. I map your current process and rank what is worth automating, with a cost estimate.</p></div>
-      <div class="step"><h3>MVP</h3><p>1 to 2 weeks. The most valuable piece, running on your data.</p></div>
-      <div class="step"><h3>Full build</h3><p>Milestone by milestone, each one tested and documented.</p></div>
-      <div class="step"><h3>Run &amp; improve</h3><p>Monitoring, fixes and new flows on a monthly plan.</p></div>
-    </div>
-    <h3 style="margin:64px 0 16px;color:var(--navy)">Tools</h3>
-    <ul class="tools">
-      <li>Python</li><li>SQL</li><li>BigQuery</li><li>ClickHouse</li><li>PostgreSQL</li><li>dbt</li><li>Airflow</li><li>AWS</li>
-      <li>Power BI</li><li>Tableau</li><li>Superset</li><li>Grafana</li><li>Claude / OpenAI API</li><li>Cursor</li>
-      <li>Google Sheets API</li><li>Telegram bots</li><li>GitHub Actions</li>
-    </ul>
+    <h2>Let's build something that runs on its own.</h2>
+    <p>Tell me which process eats your team's time. I'll tell you what is worth automating first and what a first version on your data would look like, usually within one to two weeks.</p>
+    <a class="btn btn-solid" href="https://www.upwork.com/freelancers/~0148bb6d74e4873c44">Contact me on Upwork</a>
+    <a class="btn btn-line" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio">Browse the code</a>
+    <footer>
+      <span>Suong Tran, Ho Chi Minh City</span>
+      <span>Projects use synthetic data only.</span>
+    </footer>
   </div>
 </section>
-
-<footer class="cta" id="contact">
-  <div class="wrap">
-    <h2>Have a process that eats your team's time?</h2>
-    <p>Tell me what it is. I will tell you what is worth automating first, and what a first version on your data would look like.</p>
-    <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0148bb6d74e4873c44">Contact me on Upwork</a>
-    <p class="fine">Case studies use synthetic data only. Code: <a style="color:#9fb3c8" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio">github.com/hellosuongtran/upwork-suogtrn-portfolio</a></p>
-  </div>
-</footer>
 
 </body>
 </html>
