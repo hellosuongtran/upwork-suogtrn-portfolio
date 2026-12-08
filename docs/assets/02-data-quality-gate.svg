@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1200" height="900" fill="#0a2540"/>
+  <text x="64" y="104" fill="#8fd3ff" font-size="28" font-weight="600">Data quality gate with AI review</text>
+  <text x="64" y="172" fill="#ffffff" font-size="54" font-weight="300">Bad orders stopped</text>
+  <text x="64" y="236" fill="#ffffff" font-size="54" font-weight="300">before they reach a driver</text>
+
+  <g font-size="24" font-weight="600">
+    <rect x="64" y="340" width="250" height="96" rx="10" fill="#ffffff"/>
+    <text x="92" y="380" fill="#0a2540">New orders</text>
+    <text x="92" y="414" fill="#0a2540" font-size="18" font-weight="400">every morning</text>
+
+    <path d="M330 388 L390 388" stroke="#8fd3ff" stroke-width="5"/>
+    <path d="M382 374 L404 388 L382 402 Z" fill="#8fd3ff"/>
+
+    <rect x="420" y="340" width="300" height="96" rx="10" fill="#8fd3ff"/>
+    <text x="448" y="380" fill="#0a2540">Rules</text>
+    <text x="448" y="414" fill="#0a2540" font-size="18" font-weight="400">settle the clear cases</text>
+
+    <path d="M736 388 L796 388" stroke="#ff5c8a" stroke-width="5"/>
+    <path d="M788 374 L810 388 L788 402 Z" fill="#ff5c8a"/>
+
+    <rect x="826" y="340" width="310" height="96" rx="10" fill="#ff5c8a"/>
+    <text x="854" y="380" fill="#0a2540">AI review</text>
+    <text x="854" y="414" fill="#0a2540" font-size="18" font-weight="400">reads only the unclear ones</text>
+  </g>
+
+  <g font-size="22" fill="#ffffff">
+    <text x="64" y="530" fill="#b9cde0" font-size="24">Every order leaves with one verdict</text>
+    <rect x="64" y="560" width="320" height="76" rx="8" fill="none" stroke="#8fd3ff" stroke-width="2"/>
+    <text x="92" y="606">pass · dispatch</text>
+    <rect x="420" y="560" width="320" height="76" rx="8" fill="none" stroke="#8fd3ff" stroke-width="2"/>
+    <text x="448" y="606">fix · back to sender</text>
+    <rect x="776" y="560" width="360" height="76" rx="8" fill="none" stroke="#ff5c8a" stroke-width="2"/>
+    <text x="804" y="606">block · rejected, with reason</text>
+  </g>
+
+  <line x1="64" y1="760" x2="1136" y2="760" stroke="#8fd3ff" stroke-opacity="0.3"/>
+  <text x="64" y="812" fill="#b9cde0" font-size="22">Python · rules engine · Claude API · GitHub Actions</text>
+</svg>

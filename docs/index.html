@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suong Tran | Data & AI Automation</title>
+<meta name="description" content="Data pipelines, AI workflows, automation, chatbots and dashboards that run on their own. Five case studies with working code.">
+<style>
+  :root {
+    --navy: #0a2540; --navy-2: #12355b; --ink: #1a2433; --muted: #5b6878;
+    --line: #e3e8ef; --bg: #f7f9fc; --sky: #8fd3ff; --pink: #ff5c8a; --white: #fff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--white); line-height: 1.6; font-size: 17px; }
+  a { color: var(--navy-2); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(10,37,64,.96); backdrop-filter: blur(6px); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .brand { color: var(--white); font-weight: 700; text-decoration: none; }
+  nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: #c9d6e6; text-decoration: none; font-size: 15px; }
+  nav ul a:hover { color: var(--white); }
+
+  header.hero { background: var(--navy); color: var(--white); padding: 88px 0 96px; }
+  .eyebrow { color: var(--sky); font-weight: 600; font-size: 15px; letter-spacing: .02em; margin: 0 0 16px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; margin: 0 0 22px; max-width: 820px; font-weight: 700; }
+  .hero p.lead { font-size: 20px; color: #c9d6e6; max-width: 700px; margin: 0 0 36px; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .btn-primary { background: var(--pink); color: var(--white); }
+  .btn-ghost { color: var(--white); border: 1px solid #3d5a7d; margin-left: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 64px; border-top: 1px solid #23476f; padding-top: 32px; }
+  .stat b { display: block; font-size: 30px; color: var(--white); }
+  .stat span { color: #9fb3c8; font-size: 15px; }
+
+  section { padding: 88px 0; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.2; margin: 0 0 14px; color: var(--navy); }
+  .sub { color: var(--muted); max-width: 680px; margin: 0 0 48px; font-size: 18px; }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  .service h3 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+  .service p { margin: 0; color: var(--muted); font-size: 16px; }
+  .service .tag { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--sky); margin-right: 8px; }
+  .service:nth-child(even) .tag { background: var(--pink); }
+
+  .case { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 48px 0; border-top: 1px solid var(--line); }
+  .case:first-of-type { border-top: 0; padding-top: 0; }
+  .case img { width: 100%; border-radius: 12px; display: block; box-shadow: 0 12px 32px rgba(10,37,64,.16); }
+  .case.flip .media { order: 2; }
+  .case .num { color: var(--pink); font-weight: 700; font-size: 15px; }
+  .case h3 { font-size: 26px; line-height: 1.25; margin: 6px 0 16px; color: var(--navy); }
+  .case dl { margin: 0 0 18px; }
+  .case dt { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 12px; }
+  .case dd { margin: 4px 0 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .chips li { background: #eaf1f8; color: var(--navy-2); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  .case a.code { font-weight: 600; text-decoration: none; }
+  .case a.code:hover { text-decoration: underline; }
+
+  .xp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .job { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  .job h3 { margin: 0; font-size: 19px; color: var(--navy); }
+  .job .when { color: var(--muted); font-size: 15px; margin: 2px 0 14px; }
+  .job ul { margin: 0; padding-left: 18px; }
+  .job li { margin-bottom: 8px; font-size: 16px; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .step { border-top: 3px solid var(--navy); padding-top: 18px; }
+  .step::before { counter-increment: s; content: "0" counter(s); color: var(--pink); font-weight: 700; }
+  .step h3 { margin: 6px 0 6px; font-size: 19px; color: var(--navy); }
+  .step p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .tools li { border: 1px solid var(--line); background: var(--white); border-radius: 8px; padding: 8px 14px; font-size: 15px; }
+
+  footer.cta { background: var(--navy); color: var(--white); padding: 80px 0; text-align: center; }
+  footer.cta h2 { color: var(--white); }
+  footer.cta p { color: #c9d6e6; max-width: 600px; margin: 0 auto 32px; font-size: 18px; }
+  .fine { color: #7f95ad; font-size: 14px; margin-top: 40px; }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .services, .xp { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .case, .case.flip { grid-template-columns: 1fr; gap: 24px; }
+    .case.flip .media { order: 0; }
+    .btn-ghost { margin: 12px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Suong Tran</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Case studies</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#process">How I work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Data &amp; AI automation · Ho Chi Minh City · works remotely</p>
+    <h1>I turn manual, data-heavy work into systems that run on their own.</h1>
+    <p class="lead">Data pipelines, AI workflows, chatbots, dashboards and small web apps, tested before anyone relies on them. The routine work runs on a schedule; your team only handles the exceptions.</p>
+    <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0148bb6d74e4873c44">Hire me on Upwork</a>
+    <a class="btn btn-ghost" href="#work">See the case studies</a>
+    <div class="stats">
+      <div class="stat"><b>5 years</b><span>in data, across fintech and mobility</span></div>
+      <div class="stat"><b>50+</b><span>automated dashboards built at Timo Digital Bank</span></div>
+      <div class="stat"><b>&gt;20%</b><span>cut in 3rd-party Map API cost at Be Group</span></div>
+      <div class="stat"><b>1–2 weeks</b><span>to a first working version on your data</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <h2>What I can build for you</h2>
+    <p class="sub">Each of these is shown in a case study below, with the code behind it.</p>
+    <div class="services">
+      <div class="service"><h3><span class="tag"></span>Data pipelines &amp; dashboards</h3><p>Scheduled jobs that pull, clean and model your data, and dashboards your team reads every morning.</p></div>
+      <div class="service"><h3><span class="tag"></span>AI workflows</h3><p>Rules settle the clear cases; an LLM (Claude / OpenAI) reviews only the unclear ones and explains each verdict.</p></div>
+      <div class="service"><h3><span class="tag"></span>Automation workflows</h3><p>Partner files, forms and spreadsheets processed on a schedule and written back to Google Sheets.</p></div>
+      <div class="service"><h3><span class="tag"></span>Chatbots &amp; assistants</h3><p>Telegram or internal bots that answer questions from your data, with the query behind every number.</p></div>
+      <div class="service"><h3><span class="tag"></span>Alerts &amp; reports</h3><p>A morning report with a chart, and a flag only when a number really moves.</p></div>
+      <div class="service"><h3><span class="tag"></span>Websites &amp; small apps</h3><p>Built end to end with AI-assisted development (Claude, Cursor), from design to launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Case studies</h2>
+    <p class="sub">All five follow one scenario, a last-mile delivery company, and run on synthetic data. The same patterns fit any team that runs on orders, forms, partner files or daily numbers: e-commerce, logistics, finance operations, marketplaces.</p>
+
+    <article class="case">
+      <div class="media"><img src="assets/01-e2e-solution-design.svg" alt="From six manual tools to one automated ops system" loading="lazy"></div>
+      <div>
+        <span class="num">01 · Discovery &amp; design</span>
+        <h3>Not sure where to start? A plan that ranks what to automate first</h3>
+        <dl>
+          <dt>Before</dt><dd>Six tools, daily manual exports, errors found by the customer, and a request for "a chatbot" that would have answered from messy data.</dd>
+          <dt>After</dt><dd>One map of how work flows today, a ranked list of what to automate first, an architecture that fits together, and a week-by-week plan with costs.</dd>
+        </dl>
+        <ul class="chips"><li>Discovery</li><li>Architecture</li><li>Roadmap &amp; cost</li><li>BigQuery · Airflow · n8n</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/01-e2e-solution-design">Read the design →</a>
+      </div>
+    </article>
+
+    <article class="case flip">
+      <div class="media"><img src="assets/02-data-quality-gate.svg" alt="Bad orders stopped before they reach a driver" loading="lazy"></div>
+      <div>
+        <span class="num">02 · AI workflow</span>
+        <h3>Stop bad data at the door, with an AI reviewer for the unclear cases</h3>
+        <dl>
+          <dt>Before</dt><dd>Wrong pins, unclear addresses and duplicates reach drivers; someone finds out when the trip has already failed.</dd>
+          <dt>After</dt><dd>Every new order is checked before dispatch. Rules stop the clear problems, an AI reads the unclear ones, and each order leaves with one verdict (pass, fix or block) and a reason. If the AI is unavailable, orders wait for a person instead of passing.</dd>
+        </dl>
+        <ul class="chips"><li>Python</li><li>Claude API</li><li>Structured output</li><li>GitHub Actions</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/02-data-quality-gate">See the code →</a>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="media"><img src="assets/03-claim-reconciliation.svg" alt="A month of partner claims, settled line by line in seconds" loading="lazy"></div>
+      <div>
+        <span class="num">03 · Automation workflow</span>
+        <h3>Settle a month of claims in seconds, straight into your Google Sheet</h3>
+        <dl>
+          <dt>Before</dt><dd>Someone opens each line of the partner's file, looks the order up in three places, applies the policy from memory and types an amount. It takes days, and two people disagree.</dd>
+          <dt>After</dt><dd>The file goes in as the partner sent it; every line comes back with approve, partial or reject, the amount and the reason. Lines that cannot be read for certain are left for a person, never guessed.</dd>
+        </dl>
+        <ul class="chips"><li>Python</li><li>Google Sheets API</li><li>Policy as code</li><li>Tests</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/03-claim-reconciliation">See the code →</a>
+      </div>
+    </article>
+
+    <article class="case flip">
+      <div class="media"><img src="assets/04-report-bot.svg" alt="Yesterday's numbers at 07:00, and a flag only when one moves" loading="lazy"></div>
+      <div>
+        <span class="num">04 · Reports &amp; alerts</span>
+        <h3>Yesterday's numbers before the first coffee, on Telegram</h3>
+        <dl>
+          <dt>Before</dt><dd>Every morning someone exports yesterday's numbers, builds a chart, screenshots it into the team chat, and nobody can tell at a glance whether a number is bad.</dd>
+          <dt>After</dt><dd>At 07:00 a message lands in the team's group: four numbers, a chart, and a red line only when something is out of its usual range, saying where and by how much.</dd>
+        </dl>
+        <ul class="chips"><li>Python</li><li>Telegram Bot API</li><li>Anomaly rules</li><li>Scheduling</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/04-report-bot">See the code →</a>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="media"><img src="assets/05-ops-assistant.svg" alt="Ask the data in chat, get a number you can trace" loading="lazy"></div>
+      <div>
+        <span class="num">05 · Chatbot</span>
+        <h3>Ask your data a question in chat, get a number you can trace</h3>
+        <dl>
+          <dt>Before</dt><dd>"How many failed deliveries in District 7 yesterday?" goes to the one analyst, many times a day, and comes back hours later.</dd>
+          <dt>After</dt><dd>Staff ask in English or Vietnamese and get the number with its period, its base and the query behind it. It asks back when a word is unclear, and it cannot read private data such as phone numbers.</dd>
+        </dl>
+        <ul class="chips"><li>Python</li><li>SQL</li><li>Claude tool use</li><li>Read-only queries</li></ul>
+        <a class="code" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio/tree/main/05-ops-assistant">See the code →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <h2>Where I have done this for real</h2>
+    <p class="sub">Five years of data work inside product and operations teams.</p>
+    <div class="xp">
+      <div class="job">
+        <h3>Ahamove</h3>
+        <p class="when">Data Analyst · last-mile delivery · Aug 2026 – now</p>
+        <ul>
+          <li>Own analytics for the platform team: map stack (POI, geocoding, routing) and dispatching.</li>
+          <li>Defined dispatching metrics with engineers: assign time, acceptance rate, supply coverage.</li>
+          <li>Built near-real-time dashboards on map quality and dispatching health.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Be Group</h3>
+        <p class="when">Product Data Analyst · ride-hailing · Nov 2025 – Jul 2026</p>
+        <ul>
+          <li>Cut 3rd-party Map API cost by more than 20% while holding service quality.</li>
+          <li>Pickup override rate from 38% to 25%, +0.8% GMV across Be services daily.</li>
+          <li>Models that catch 20% of mislocated B2B deliveries before dispatch.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Timo Digital Bank</h3>
+        <p class="when">Product Data Analyst · fintech · May 2023 – Nov 2025</p>
+        <ul>
+          <li>50+ automated dashboards and the data models and pipelines behind them.</li>
+          <li>Real-time tracking of 100K loan applications, with automated anomaly alerts.</li>
+          <li>Time-to-insight for stakeholders cut from days to minutes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>How I work</h2>
+    <p class="sub">Asynchronous by default: written updates, recorded demos and a shared task board.</p>
+    <div class="steps">
+      <div class="step"><h3>Discovery</h3><p>Fixed price. I map your current process and rank what is worth automating, with a cost estimate.</p></div>
+      <div class="step"><h3>MVP</h3><p>1 to 2 weeks. The most valuable piece, running on your data.</p></div>
+      <div class="step"><h3>Full build</h3><p>Milestone by milestone, each one tested and documented.</p></div>
+      <div class="step"><h3>Run &amp; improve</h3><p>Monitoring, fixes and new flows on a monthly plan.</p></div>
+    </div>
+    <h3 style="margin:64px 0 16px;color:var(--navy)">Tools</h3>
+    <ul class="tools">
+      <li>Python</li><li>SQL</li><li>BigQuery</li><li>ClickHouse</li><li>PostgreSQL</li><li>dbt</li><li>Airflow</li><li>AWS</li>
+      <li>Power BI</li><li>Tableau</li><li>Superset</li><li>Grafana</li><li>Claude / OpenAI API</li><li>Cursor</li>
+      <li>Google Sheets API</li><li>Telegram bots</li><li>GitHub Actions</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="cta" id="contact">
+  <div class="wrap">
+    <h2>Have a process that eats your team's time?</h2>
+    <p>Tell me what it is. I will tell you what is worth automating first, and what a first version on your data would look like.</p>
+    <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~0148bb6d74e4873c44">Contact me on Upwork</a>
+    <p class="fine">Case studies use synthetic data only. Code: <a style="color:#9fb3c8" href="https://github.com/hellosuongtran/upwork-suogtrn-portfolio">github.com/hellosuongtran/upwork-suogtrn-portfolio</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
