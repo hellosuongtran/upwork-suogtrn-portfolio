@@ -13,10 +13,6 @@ normal day it reads at a glance.
 **What you get:** the bot, the schedule, and alert rules that need two signals before they
 flag anything, tuned on your own history before go-live.
 
-<img src="results/telegram_preview.png" alt="What the team sees in Telegram" width="420">
-
-*What the team sees in Telegram (synthetic data).*
-
 ## How it works
 
 **Client (fictional):** Swiftdrop, a last-mile delivery operator.
@@ -25,7 +21,7 @@ flag anything, tuned on your own history before go-live.
 
 ```mermaid
 flowchart LR
-    A[(Daily numbers<br/>per district)] --> B[KPIs<br/>city + 6 districts]
+    A[(Daily numbers<br/>per district)] --> B[KPIs<br/>city + each district]
     B --> C{Out of the<br/>usual range?}
     C -->|yes| D[Message with<br/>flag + focus chart]
     C -->|no| E[Short all-clear<br/>or stay silent]
@@ -36,15 +32,15 @@ flowchart LR
 
 | Metric | "Usual" means | Flagged when |
 |---|---|---|
-| Orders | same weekday, last 4 weeks | at least 15% off, and far outside the usual spread |
-| Failed deliveries | last 28 days | at least 2 points higher, and far outside the usual spread |
-| On time | last 28 days | at least 4 points lower, and far outside the usual spread |
-| Average delivery time | last 28 days | at least 8 minutes longer, and far outside the usual spread |
+| Orders | same weekday, last 4 weeks | off by an amount the team would act on, and far outside the usual spread |
+| Failed deliveries | last 28 days | higher by an amount the team would act on, and far outside the usual spread |
+| On time | last 28 days | lower by an amount the team would act on, and far outside the usual spread |
+| Average delivery time | last 28 days | longer by an amount the team would act on, and far outside the usual spread |
 
 ## Design decisions
 
-1. **Two tests before a flag.** A number must be far outside its usual spread (robust z of
-   4 or more, from median and median absolute deviation) *and* move by an amount someone
+1. **Two tests before a flag.** A number must be far outside its usual spread (a robust
+   z-score, from median and median absolute deviation) *and* move by an amount someone
    would act on. Either test alone floods the chat.
 2. **Orders compare with the same weekday.** Sunday is always quieter than Monday; comparing
    with yesterday would flag every Sunday.
@@ -62,26 +58,12 @@ flowchart LR
    called "Q1 & Q3" cannot break it. If Telegram refuses, the job fails loudly instead of
    pretending it sent.
 
-## Results (synthetic data)
+## How it is tested
 
-Ninety days, six districts, six injected incidents (an order drop across the city, a district
-order drop, two failed-delivery spikes, an on-time drop, slower deliveries). The first 28 days
-are history only; the check ran on the other 62. Full table in
-[results/backtest.md](results/backtest.md).
-
-| Measure | Value |
-|---|---:|
-| Incidents caught | 6 of 6 |
-| Alerts that match an incident | 11 |
-| Alerts with no incident behind them | 1 (orders up 20% in one district) |
-| Days with any alert | 7 of 62 |
-| Time to build the message and chart | about 0.5 s |
-
-The incidents were injected well above the flag thresholds, and the spread floor was set
-after a first backtest raised three alerts with no incident behind them, so these numbers
-show the rules behave as
-designed. They are not a measure of how the bot would do on a real company's data, where the
-thresholds get tuned on a few months of history first.
+A generator creates synthetic daily numbers with known incidents injected. A backtest runs the
+alert rules on every day and checks that each incident is flagged and that quiet days stay
+quiet. Unit tests cover the metrics, the message, the size limit and the Telegram call. On a
+client project the thresholds are tuned on a few months of the client's own history first.
 
 ## Run it
 
@@ -108,4 +90,3 @@ secrets.
 | `reportbot/run.py` | the morning job: dry run, send, or stay quiet |
 | `reportbot/backtest.py` | runs the flag on every day and scores it |
 | `reportbot/generate.py` | synthetic numbers with injected incidents |
-| `reportbot/preview.py` | renders the Telegram view for this README |

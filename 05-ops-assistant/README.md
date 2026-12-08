@@ -14,10 +14,6 @@ addresses, and it does not guess causes or forecast.
 **What you get:** the assistant on your data, a short list of approved queries your team signs
 off on, and a question set to test it before anyone relies on it.
 
-<img src="results/chat_preview.png" alt="A chat with the assistant" width="460">
-
-*A chat with the assistant. Every reply in the image is real output on synthetic data.*
-
 ## How it works
 
 **Client (fictional):** Swiftdrop, a last-mile delivery operator.
@@ -39,7 +35,7 @@ flowchart LR
 The assistant can run only four queries: a total, a split (by district, day or driver), a
 comparison of two periods, and the status of one order. It works with eleven metrics: orders,
 delivered, failed, cancelled, late, failed rate, on-time rate, late rate, average delivery time,
-COD collected and active drivers. "On time" means delivered within 60 minutes.
+COD collected and active drivers. "On time" means delivered within the promised time.
 
 ## Design decisions
 
@@ -63,51 +59,24 @@ COD collected and active drivers. "On time" means delivered within 60 minutes.
    means the same weekdays one week earlier; "the week before last" is the full calendar week.
    A comparison is one line, so a comparison that also asks for a split or a ranking asks back.
    "How many delivered on time" asks back too: on time exists as a rate, not as a count.
-6. **No ranking on numbers that cannot rank.** A driver needs at least 20 orders behind a rate
+6. **No ranking on numbers that cannot rank.** A driver needs a minimum number of orders behind a rate
    before being ranked by it. Cancelled orders have no driver, so "cancellations by driver" is
    declined rather than shown as a list of zeros.
 7. **Two brains, one catalog.** The offline brain is rule-based, in English and Vietnamese.
    The Claude brain (`--brain claude`) gets the same four queries as tools. What the catalog
-   enforces holds for both: argument checks, the 20-order minimum, no driver split for
+   enforces holds for both: argument checks, the minimum for ranking drivers, no driver split for
    cancellations, and the per-day figures and coverage flags in every result. The query line
    under a Claude reply is written by code from the queries that actually ran. Asking back on
    unclear wording and using those flags in the wording are instructions to Claude, not code.
 
-## Results (synthetic data)
+## How it is tested
 
-Sixty days of orders (88,378 orders, six districts, 150 drivers). Two question sets, each listing
-what a careful analyst would do with every question: answer with a specific query, ask back, or
-decline. The dev set was used while building the router. The holdout set was written before
-the router first ran and was scored once, blind. Full tables in [results/score.md](results/score.md)
-and [results/holdout_at_freeze.md](results/holdout_at_freeze.md).
-
-| Measure | Value |
-|---|---:|
-| Dev set, handled as expected | 40 of 40 |
-| Holdout, first blind run | 26 of 30 |
-| of the 4 misses: wrong answer | 2 ("district one" answered for the whole city; "cancellation rate" answered as a count) |
-| of the 4 misses: asked back where it could have answered | 2 ("the week before", "the day before") |
-| Holdout now, after fixes | 30 of 30, no longer a blind test |
-| SQL values that match a separate plain-Python computation | 48 of 48 |
-| Time per question | about 13 ms |
-
-After the blind run, a review fed the bot 98 harder questions: typos, negations, odd dates,
-single drivers, rankings and comparisons (`questions/probes.txt`). It answered some with the
-wrong number or the wrong order, so the vocabulary check and rules in point 3 to 6 were added.
-On those 98 it now answers 54, asks back on 36 and declines 8; this set has no expected answers
-and is not scored.
-
-What these results do and do not show:
-
-- The question sets and the router were written by the same person, so the scores show that the
-  router does what it was designed to do. They do not measure how it handles the wording of real
-  staff. On a client project the first step is to collect a few weeks of the questions people
-  really ask and score against those.
-- The plain-Python check re-computes the value for the query the router chose. It does not check
-  that the router chose the right query, nor the order or cut-off of a ranking.
-- Wording made only of words it knows can still be misread.
-- The Claude brain is built and its tool loop has a mocked test, but this demo does not report a
-  score for it.
+Two written question sets list what a careful analyst would do with each question: answer with
+a specific query, ask back, or decline. One set is used while building; the other is kept aside
+and scored blind. An extra set of hard questions (typos, negations, odd dates, comparisons) is
+used to find wording that gets a confident wrong answer. Every number is also re-computed in
+plain Python to check the SQL. On a client project the first step is to collect a few weeks of
+real staff questions and test against those.
 
 ## Run it
 

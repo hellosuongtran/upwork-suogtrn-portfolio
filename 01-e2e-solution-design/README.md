@@ -96,7 +96,7 @@ right after the foundation so the team sees value within a month.
 For this fictional scenario the design targets the manual hours listed in the
 [discovery report](discovery.md#current-process): the morning report, order checks and claim
 settlement move from people to scheduled jobs, and staff questions move from chat to the agent.
-Real figures from the delivered system are measured in cases 02 to 05.
+Each component is built and tested in cases 02 to 05.
 
 ## Tools
 

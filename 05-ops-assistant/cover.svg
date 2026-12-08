@@ -21,7 +21,7 @@
   <g font-size="22">
     <rect x="64" y="510" width="1072" height="150" rx="12" fill="none" stroke="#8fd3ff" stroke-width="2"/>
     <text x="96" y="560" fill="#ffffff" font-weight="600">“Failed rate in District 7 last week?”</text>
-    <text x="96" y="600" fill="#b9cde0">District 7, 16–22 Nov 2026: failed rate 4.3% (over 1,670 delivered + failed)</text>
+    <text x="96" y="600" fill="#b9cde0">The number, the orders behind it, and the query that produced it</text>
     <text x="96" y="640" fill="#ff5c8a" font-weight="600">No period, a phone number, a forecast? It asks back or declines.</text>
   </g>
 

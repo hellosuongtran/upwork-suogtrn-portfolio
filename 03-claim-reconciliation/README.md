@@ -14,8 +14,6 @@ system cannot read for certain are left for a person, never guessed.
 **What you get:** the policy written as clear rules, the matching engine, the write-back to
 Google Sheets, and tests for every rule.
 
-![Partner claims, reconciled](results/sheet_preview.png)
-
 **Client (fictional):** Swiftdrop, a last-mile delivery operator.
 **My role:** policy design, parser for messy partner files, reconciliation engine, Google Sheets write-back, tests.
 **Stack:** Python (standard library), Google Sheets API, GitHub Actions. Runs on synthetic data.
@@ -48,11 +46,11 @@ flowchart LR
 | Claim type | What the engine checks | Amount owed |
 |---|---|---|
 | COD not remitted | delivered, COD collected, sum in the remittance ledger | COD minus what was remitted |
-| Lost | order status, proof of delivery | declared value, capped at 3,000,000 VND |
-| Damaged | driver's damage report at delivery, days between delivery and claim | full value with a report; half within 2 days without one |
+| Lost | order status, proof of delivery | declared value, up to a liability cap |
+| Damaged | driver's damage report at delivery, days between delivery and claim | full value with a report; a share within a short window without one |
 | Late | delivery time against the SLA of the service | the delivery fee |
 | Overcharge | billed fee against the tariff (distance, weight) | the difference |
-| All types | order exists, filed within 30 days, not a duplicate | – |
+| All types | order exists, filed within the filing window, not a duplicate | – |
 
 The amount paid is never more than the partner claimed. A second claim on the same order and
 claim type is rejected as a duplicate of the first one filed; a corrected amount is handled
@@ -63,7 +61,7 @@ by amending the first claim. Owed equal to claimed is
 
 1. **Policy as code, one function per type.** Ops can read each rule, and a policy change is
    one reviewed edit with a test, not a memo.
-2. **A reason on every line.** "COD 1,992,000 collected and not remitted" lets the partner
+2. **A reason on every line.** "COD collected and not remitted" lets the partner
    check the verdict without a call.
 3. **Read what partners actually send.** Order ids as `SD202635`, ` sd201939 `, `SD-201262` or
    `Đơn SD202635`; amounts as `1.381.000`, `4,891,000 VND` or `17000`; dates as
@@ -78,25 +76,12 @@ by amending the first claim. Owed equal to claimed is
    leaves the tab empty. The engine itself needs no Google account; the write-back is a
    separate step.
 
-## Results (synthetic data)
+## How it is tested
 
-One month: 3,000 orders, 400 claims across 18 scenarios. Full tables in
-[results/report.md](results/report.md) and [results/score.md](results/score.md); a sample of the
-[input](results/sample_partner_claims.csv) and the [output](results/sample_reconciled.csv).
-
-| Measure | Value |
-|---|---:|
-| Claims settled automatically | 380 of 400 |
-| Held for a person (type or amount unreadable) | 20 |
-| Approve / partial / reject | 141 / 61 / 178 |
-| Claimed | 587,150,000 VND |
-| Approved | 219,377,500 VND |
-| Run time for the month | under 0.1 s |
-
-Every one of the 400 claims got the verdict and amount its scenario calls for. The generator
-and the policy were written together, so this shows the engine applies the policy as written
-on every scenario. It is not a measure of accuracy on a real partner's file; on real data the
-first runs surface formats the parser has not seen, and those land in "held for a person".
+A generator creates a synthetic month of orders and partner claims, each claim written in one
+of many realistic shapes (typos, mixed formats, wrong ids, late filing) with the decision the
+policy should reach. An evaluator compares every run with those expected decisions, and unit
+tests cover the policy rules and the parser. CI runs them on every change to this case.
 
 ## Run it
 
@@ -120,5 +105,5 @@ spreadsheets scope), then `python -m reconcile.sheets --spreadsheet-id <id> --ta
 | `reconcile/policy.py` | tariff, SLA, caps and one rule per claim type |
 | `reconcile/run.py` | matches claims to orders and the ledger, writes the outputs |
 | `reconcile/sheets.py` | writes the result to a Google Sheet tab |
-| `reconcile/generate.py` | synthetic month with 18 claim scenarios and expected outcomes |
+| `reconcile/generate.py` | synthetic month of claim scenarios with expected outcomes |
 | `reconcile/evaluate.py` | scores a run against the scenario labels |

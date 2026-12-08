@@ -28,11 +28,6 @@ the same loop each time:
 - **Not sure where to start?** A discovery and design that ranks what to automate first, with
   costs. ([case 01](01-e2e-solution-design/))
 
-<p>
-  <img src="04-report-bot/results/telegram_preview.png" alt="Daily report in Telegram" height="300">
-  <img src="03-claim-reconciliation/results/sheet_preview.png" alt="Reconciled claims" height="300">
-</p>
-
 ## Case studies
 
 All five case studies describe one fictional company, **Swiftdrop**, a last-mile delivery
