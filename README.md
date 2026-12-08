@@ -7,6 +7,24 @@ Previously at **Be Group** (ride-hailing super app) and **Ahamove** (delivery an
 building data pipelines, automated quality checks, reconciliation flows, daily reporting bots
 and internal AI agents for operations teams.
 
+## What I can build for you, in plain words
+
+- **Stop bad data at the door.** New orders, forms or records are checked before anyone acts
+  on them; an AI reads the unclear ones and explains its verdict. ([case 02](02-data-quality-gate/))
+- **Settle a month of claims in seconds.** A partner's file goes in as sent; every line comes
+  back with a verdict, an amount and a reason, in your Google Sheet. ([case 03](03-claim-reconciliation/))
+- **Get yesterday's numbers before the first coffee.** A Telegram message at 07:00 with a
+  chart, and a red line only when something is off. ([case 04](04-report-bot/))
+- **Ask your data a question in chat.** An assistant that answers from live data, not from a
+  FAQ. (case 05, in progress)
+- **Not sure where to start?** A discovery and design that ranks what to automate first, with
+  costs. ([case 01](01-e2e-solution-design/))
+
+<p>
+  <img src="04-report-bot/results/telegram_preview.png" alt="Daily report in Telegram" height="300">
+  <img src="03-claim-reconciliation/results/sheet_preview.png" alt="Reconciled claims" height="300">
+</p>
+
 ## Case studies
 
 All five case studies describe one fictional company, **Swiftdrop**, a last-mile delivery

@@ -2,6 +2,20 @@
 
 ![Bad orders stopped before they reach a driver](cover.svg)
 
+## In plain words
+
+**Who it is for:** any team that receives orders, forms or records from outside and pays for
+the bad ones later (a failed delivery, a wrong invoice, a call to the customer).
+**Before:** wrong pins, unclear addresses and duplicates reach drivers; someone finds out when
+the trip has already failed.
+**After:** every new order is checked before dispatch. Clear problems are stopped by fixed
+rules; the unclear ones are read by an AI reviewer the way a dispatcher would read them, and
+each order leaves with one verdict and a reason anyone can understand.
+**What you get:** the checks, the AI review step, a daily summary, an alert when too much is
+blocked, and a test set that measures the gate on every change.
+
+![Orders the gate flagged this morning](results/gate_preview.png)
+
 **Client (fictional):** Swiftdrop, a last-mile delivery operator in Ho Chi Minh City.
 **My role:** rule design, AI reviewer, evaluation harness, CI.
 **Stack:** Python, Claude API (structured output), GitHub Actions. Runs on synthetic data.

@@ -2,6 +2,17 @@
 
 ![From six manual tools to one automated ops system](cover.svg)
 
+## In plain words
+
+**Who it is for:** a business owner or ops lead whose team runs on spreadsheets, chat groups
+and copy-paste, and who knows "we should automate this" but not where to start.
+**Before:** six tools, daily manual exports, errors found by the customer, and a request for
+"a chatbot" that would have answered from messy data.
+**After:** one map of how work flows today, a ranked list of what to automate first and why,
+an architecture that fits together, and a week-by-week plan with costs.
+**What you get:** a discovery report, an architecture, and a roadmap you can build with me or
+with anyone else.
+
 **Client (fictional):** Swiftdrop, a last-mile delivery operator.
 **My role:** discovery, solution design, architecture, roadmap and cost estimate.
 **Deliverables:** [discovery report](discovery.md) · [architecture](architecture.md) · roadmap and cost (below).
@@ -50,8 +61,8 @@ flowchart LR
     H -.-> K
 ```
 
-Each service is its own case study: the [quality gate](../README.md#case-studies) (02),
-[claim reconciliation](../README.md#case-studies) (03), the [report bot](../README.md#case-studies)
+Each service is its own case study: the [quality gate](../02-data-quality-gate/) (02),
+[claim reconciliation](../03-claim-reconciliation/) (03), the [report bot](../04-report-bot/)
 (04) and the [AI agent](../README.md#case-studies) (05).
 
 ## Key design decisions
