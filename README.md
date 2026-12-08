@@ -15,7 +15,7 @@ operator. Case 01 is the solution design; cases 02 to 05 are the components it c
 | # | Case study | What it shows |
 |---|---|---|
 | 01 | [End-to-end solution design](01-e2e-solution-design/) | Discovery, process map, architecture, roadmap and cost for an automated ops system |
-| 02 | Data quality gate with AI review *(in progress)* | Daily checks on incoming data, an LLM reviews the uncertain cases, clean output for other systems |
+| 02 | [Data quality gate with AI review](02-data-quality-gate/) | Daily checks on incoming data, an LLM reviews the uncertain cases, clean output for other systems |
 | 03 | Automated claim reconciliation *(in progress)* | Partner claim file in, verdict and amount per claim out, written back to the team's sheet |
 | 04 | Daily report bot on Telegram *(in progress)* | Scheduled job builds charts and alerts only when a number moves |
 | 05 | Internal AI agent *(in progress)* | A chatbot that answers ops questions from live data, not from a FAQ |
