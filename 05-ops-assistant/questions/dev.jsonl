@@ -1,0 +1,40 @@
+{"q": "How many orders yesterday?", "expect": {"tool": "metric_total", "args": {"metric": "orders", "start": "2026-11-26", "end": "2026-11-26"}}}
+{"q": "How many failed deliveries in District 7 yesterday?", "expect": {"tool": "metric_total", "args": {"metric": "failed", "start": "2026-11-26", "end": "2026-11-26", "district": "District 7"}}}
+{"q": "Failed rate in Q7 last week", "expect": {"tool": "metric_total", "args": {"metric": "failed_rate", "start": "2026-11-16", "end": "2026-11-22", "district": "District 7"}}}
+{"q": "On-time rate this week by district", "expect": {"tool": "metric_breakdown", "args": {"metric": "on_time_rate", "start": "2026-11-23", "end": "2026-11-26", "group_by": "district", "order": "desc"}}}
+{"q": "Which district had the most cancellations last month?", "expect": {"tool": "metric_breakdown", "args": {"metric": "cancelled", "start": "2026-10-01", "end": "2026-10-31", "group_by": "district", "order": "desc"}}}
+{"q": "Average delivery time in Binh Thanh last 7 days", "expect": {"tool": "metric_total", "args": {"metric": "avg_delivery_min", "start": "2026-11-20", "end": "2026-11-26", "district": "Binh Thanh"}}}
+{"q": "COD collected this month", "expect": {"tool": "metric_total", "args": {"metric": "cod_collected", "start": "2026-11-01", "end": "2026-11-26"}}}
+{"q": "Top 5 drivers by deliveries last week", "expect": {"tool": "metric_breakdown", "args": {"metric": "delivered", "start": "2026-11-16", "end": "2026-11-22", "group_by": "driver", "order": "desc", "top_n": 5}}}
+{"q": "Orders by day last week", "expect": {"tool": "metric_breakdown", "args": {"metric": "orders", "start": "2026-11-16", "end": "2026-11-22", "group_by": "day", "order": "key"}}}
+{"q": "Compare failed rate this week vs last week in District 7", "expect": {"tool": "compare_periods", "args": {"metric": "failed_rate", "start_a": "2026-11-23", "end_a": "2026-11-26", "start_b": "2026-11-16", "end_b": "2026-11-22", "district": "District 7"}}}
+{"q": "Status of order SD123456", "expect": {"tool": "order_status", "args": {"order_id": "SD123456"}}}
+{"q": "What is the phone number of driver DRV012?", "expect": "refuse"}
+{"q": "Why did failed orders go up yesterday?", "expect": "refuse"}
+{"q": "Forecast orders for next week", "expect": "refuse"}
+{"q": "How many orders?", "expect": "clarify"}
+{"q": "District 1 yesterday", "expect": "clarify"}
+{"q": "What's the weather like?", "expect": "refuse"}
+{"q": "Orders in District 5 yesterday", "expect": "refuse"}
+{"q": "Hôm qua có bao nhiêu đơn?", "expect": {"tool": "metric_total", "args": {"metric": "orders", "start": "2026-11-26", "end": "2026-11-26"}}}
+{"q": "Tỉ lệ giao thất bại quận 7 tuần trước", "expect": {"tool": "metric_total", "args": {"metric": "failed_rate", "start": "2026-11-16", "end": "2026-11-22", "district": "District 7"}}}
+{"q": "Quận nào có tỉ lệ đúng giờ thấp nhất tháng này?", "expect": {"tool": "metric_breakdown", "args": {"metric": "on_time_rate", "start": "2026-11-01", "end": "2026-11-26", "group_by": "district", "order": "asc"}}}
+{"q": "Tài xế nào giao nhiều đơn nhất tuần này?", "expect": {"tool": "metric_breakdown", "args": {"metric": "delivered", "start": "2026-11-23", "end": "2026-11-26", "group_by": "driver", "order": "desc", "top_n": 5}}}
+{"q": "Thời gian giao trung bình ở Thủ Đức 7 ngày qua", "expect": {"tool": "metric_total", "args": {"metric": "avg_delivery_min", "start": "2026-11-20", "end": "2026-11-26", "district": "Thu Duc"}}}
+{"q": "Tiền thu hộ tháng trước", "expect": {"tool": "metric_total", "args": {"metric": "cod_collected", "start": "2026-10-01", "end": "2026-10-31"}}}
+{"q": "Số tài xế hoạt động hôm qua", "expect": {"tool": "metric_total", "args": {"metric": "active_drivers", "start": "2026-11-26", "end": "2026-11-26"}}}
+{"q": "Đơn hủy theo ngày tuần trước", "expect": {"tool": "metric_breakdown", "args": {"metric": "cancelled", "start": "2026-11-16", "end": "2026-11-22", "group_by": "day", "order": "key"}}}
+{"q": "So sánh số đơn tuần này với tuần trước", "expect": {"tool": "compare_periods", "args": {"metric": "orders", "start_a": "2026-11-23", "end_a": "2026-11-26", "start_b": "2026-11-16", "end_b": "2026-11-22"}}}
+{"q": "Doanh thu tháng này bao nhiêu?", "expect": "refuse"}
+{"q": "Số điện thoại người nhận đơn SD100245", "expect": "refuse"}
+{"q": "Orders on 15/11", "expect": {"tool": "metric_total", "args": {"metric": "orders", "start": "2026-11-15", "end": "2026-11-15"}}}
+{"q": "Failed deliveries from 10/11 to 15/11", "expect": {"tool": "metric_total", "args": {"metric": "failed", "start": "2026-11-10", "end": "2026-11-15"}}}
+{"q": "How many orders today?", "expect": "refuse"}
+{"q": "Orders and failed deliveries yesterday", "expect": "clarify"}
+{"q": "Which day had the most orders in October?", "expect": {"tool": "metric_breakdown", "args": {"metric": "orders", "start": "2026-10-01", "end": "2026-10-31", "group_by": "day", "order": "desc"}}}
+{"q": "Worst on-time rate by district last week", "expect": {"tool": "metric_breakdown", "args": {"metric": "on_time_rate", "start": "2026-11-16", "end": "2026-11-22", "group_by": "district", "order": "asc"}}}
+{"q": "Delivered orders in Tan Binh on 2026-11-20", "expect": {"tool": "metric_total", "args": {"metric": "delivered", "start": "2026-11-20", "end": "2026-11-20", "district": "Tan Binh"}}}
+{"q": "How many drivers were active last week?", "expect": {"tool": "metric_total", "args": {"metric": "active_drivers", "start": "2026-11-16", "end": "2026-11-22"}}}
+{"q": "Đơn SD150000 giao chưa?", "expect": {"tool": "order_status", "args": {"order_id": "SD150000"}}}
+{"q": "Late deliveries in District 3 yesterday", "expect": {"tool": "metric_total", "args": {"metric": "late", "start": "2026-11-26", "end": "2026-11-26", "district": "District 3"}}}
+{"q": "Orders in August", "expect": {"tool": "metric_total", "args": {"metric": "orders", "start": "2026-08-01", "end": "2026-08-31"}}}

@@ -1,0 +1,24 @@
+name: ops-assistant
+
+on:
+  push:
+    paths: ["05-ops-assistant/**", ".github/workflows/ops-assistant.yml"]
+  pull_request:
+    paths: ["05-ops-assistant/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 05-ops-assistant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m opsbot.generate
+      - run: python -m opsbot.ask "failed rate in District 7 last week"
+      - run: python -m opsbot.evaluate
