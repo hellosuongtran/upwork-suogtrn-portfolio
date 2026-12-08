@@ -3,9 +3,16 @@
 I design and build automation systems end to end: from a messy manual process to a pipeline,
 bot or app that runs every day on its own, with the data to prove it works.
 
-Previously at **Be Group** (ride-hailing super app) and **Ahamove** (delivery and logistics),
-building data pipelines, automated quality checks, reconciliation flows, daily reporting bots
-and internal AI agents for operations teams.
+## Experience, in short
+
+Data work at **Be Group** (ride-hailing) and **Ahamove** (delivery and logistics), following
+the same loop each time:
+
+- **Situation:** operations teams ran on manual checks, spreadsheets and late reports.
+- **Task:** turn a recurring manual job into something that runs by itself and can be trusted.
+- **Action:** map the process with the people who do it, write the rules down as code, let AI
+  handle only the unclear cases, test against known answers, then schedule it with alerts.
+- **Result:** the routine work moves to a scheduled job; people only handle the exceptions.
 
 ## What I can build for you, in plain words
 
