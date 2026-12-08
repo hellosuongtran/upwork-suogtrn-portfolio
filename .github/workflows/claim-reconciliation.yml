@@ -1,0 +1,25 @@
+name: claim-reconciliation
+
+on:
+  push:
+    paths: ["03-claim-reconciliation/**", ".github/workflows/claim-reconciliation.yml"]
+  pull_request:
+    paths: ["03-claim-reconciliation/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 03-claim-reconciliation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m reconcile.generate
+      - run: python -m reconcile.run
+      - run: python -m reconcile.evaluate
+      - run: python -m reconcile.sheets --dry-run
