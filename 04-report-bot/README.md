@@ -12,6 +12,7 @@ red line only when something is out of its usual range, saying where and by how 
 normal day it reads at a glance.
 **What you get:** the bot, the schedule, and alert rules that need two signals before they
 flag anything, tuned on your own history before go-live.
+**Typical timeline:** the first message in your group within about 1 week.
 
 ## How it works
 
@@ -37,7 +38,7 @@ flowchart LR
 | On time | last 28 days | lower by an amount the team would act on, and far outside the usual spread |
 | Average delivery time | last 28 days | longer by an amount the team would act on, and far outside the usual spread |
 
-## Design decisions
+## Design decisions (technical)
 
 1. **Two tests before a flag.** A number must be far outside its usual spread (a robust
    z-score, from median and median absolute deviation) *and* move by an amount someone

@@ -13,6 +13,7 @@ rules; the unclear ones are read by an AI reviewer the way a dispatcher would re
 each order leaves with one verdict and a reason anyone can understand.
 **What you get:** the checks, the AI review step, a daily summary, an alert when too much is
 blocked, and a test set that measures the gate on every change.
+**Typical timeline:** a first version on your data in about 2 weeks.
 
 **Scenario:** a last-mile delivery operator in Ho Chi Minh City.
 **My role:** rule design, AI reviewer, evaluation harness, CI.
@@ -46,7 +47,7 @@ flowchart LR
     F -->|yes| G[Alert]
 ```
 
-## Design decisions
+## Design decisions (technical)
 
 1. **Rules first, AI second.** Rules settle most orders; only the ones they cannot settle go to
    the AI reviewer, so cost and latency scale with the hard cases, not with volume.

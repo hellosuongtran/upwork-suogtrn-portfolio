@@ -12,7 +12,9 @@ the same loop each time:
 - **Task:** turn a recurring manual job into something that runs by itself and can be trusted.
 - **Action:** map the process with the people who do it, write the rules down as code, let AI
   handle only the unclear cases, test against known answers, then schedule it with alerts.
-- **Result:** the routine work moves to a scheduled job; people only handle the exceptions.
+- **Result:** reports ready before the morning meeting instead of after it, problems caught the
+  same day instead of days later, and decisions backed by tests rather than opinions. The
+  routine work runs on a schedule; people only handle the exceptions.
 
 ## What I can build for you, in plain words
 
@@ -50,6 +52,8 @@ operations, marketplaces.
 2. **MVP** (1 to 2 weeks): the most valuable piece, running on your data.
 3. **Full build**: milestone by milestone, each one tested and documented.
 4. **Run and improve**: monitoring, fixes and new flows on a monthly plan.
+
+A first useful version usually runs on your data within one to two weeks.
 
 I work asynchronously: written updates, recorded demos and a shared task board.
 

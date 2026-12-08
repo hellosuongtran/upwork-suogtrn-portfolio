@@ -12,6 +12,7 @@ and copy-paste, and who knows "we should automate this" but not where to start.
 an architecture that fits together, and a week-by-week plan with costs.
 **What you get:** a discovery report, an architecture, and a roadmap you can build with me or
 with anyone else.
+**Typical timeline:** about 1 week, fixed price.
 
 **Scenario:** a last-mile delivery operator.
 **My role:** discovery, solution design, architecture, roadmap and cost estimate.
@@ -65,7 +66,7 @@ Each service is its own case study: the [quality gate](../02-data-quality-gate/)
 [claim reconciliation](../03-claim-reconciliation/) (03), the [report bot](../04-report-bot/)
 (04) and the [AI agent](../05-ops-assistant/) (05).
 
-## Key design decisions
+## Key design decisions (technical)
 
 - **Data first, bot last.** The quality gate and the warehouse are built before any user-facing
   piece, so every later service reads the same checked data.
